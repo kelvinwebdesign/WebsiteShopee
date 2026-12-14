@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACHADOSTRACKKRR — Fits</title>
+
+  <!-- Parâmetros básicos de segurança para publicação estática (GitHub Pages) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f5;
+      --ink: #111111;
+      --muted: #767676;
+      --border: #e5e5e5;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Cabeçalho minimalista estilo VSCO */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-vitrine,
+    .btn-shopee {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 1px solid var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-vitrine {
+      background-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-vitrine:hover {
+      background-color: #ffffff;
+      color: var(--ink);
+    }
+
+    .btn-shopee {
+      background-color: #ffffff;
+      color: var(--ink);
+    }
+
+    .btn-shopee:hover {
+      background-color: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Container principal */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Grade quadrada 1:1 estilo VSCO */
+    .fits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .fit-card {
+      display: block;
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .fit-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+      transition: transform 0.35s ease, opacity 0.25s ease;
+    }
+
+    .fit-card:hover img {
+      transform: scale(1.02);
+      opacity: 0.92;
+    }
+
+    .fit-tag {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 6px 10px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .fit-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    .fit-card.img-missing img {
+      display: none;
+    }
+
+    .fit-card.img-missing .fit-fallback {
+      display: flex;
+    }
+
+    /* Visualização interna do Fit (códigos) */
+    .fit-detail {
+      display: none;
+    }
+
+    .fit-detail.is-open {
+      display: block;
+    }
+
+    .back-bar {
+      margin-bottom: 24px;
+    }
+
+    .btn-back {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 9px 16px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .btn-back:hover {
+      border-color: var(--ink);
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .detail-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .detail-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .detail-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 8px;
+    }
+
+    .detail-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .detail-subtitle {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .items-list {
+      list-style: none;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .item-name {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .item-code {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      user-select: all;
+    }
+
+    .btn-copy {
+      padding: 9px 16px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      min-width: 104px;
+      text-align: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      background: var(--surface);
+    }
+
+    .btn-copy.copied {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .topbar-inner {
+        padding: 14px 16px;
+      }
+
+      .brand {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+      }
+
+      .btn-vitrine,
+      .btn-shopee {
+        padding: 8px 12px;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+      }
+
+      .container {
+        padding: 16px 16px 48px;
+      }
+
+      .fits-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .detail-photo {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .topbar-inner {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .topbar-actions {
+        width: 100%;
+      }
+
+      .btn-vitrine,
+      .btn-shopee {
+        flex: 1;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" id="brand-home" href="#top">ACHADOSTRACKKRR</a>
+      <div class="topbar-actions">
+        <a class="btn-shopee" href="https://shopee.com.br/" target="_blank" rel="noopener noreferrer">SHOPEE</a>
+        <a class="btn-vitrine" href="https://collshp.com/achadostrackkrr?view=storefront" target="_blank" rel="noopener noreferrer">VITRINE</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Grade principal de Fits -->
+    <section id="grid-view" aria-label="Galeria de Fits">
+      <div class="fits-grid" id="fits-grid">
+        <a class="fit-card" href="#fit-1" data-fit="fit-1">
+          <img src="./Fit1.png" data-base="Fit1" alt="Fit 01" loading="eager">
+          <span class="fit-fallback">FIT 01</span>
+          <span class="fit-tag">FIT 01</span>
+        </a>
+
+        <a class="fit-card" href="#fit-2" data-fit="fit-2">
+          <img src="./Fit2.png" data-base="Fit2" alt="Fit 02" loading="eager">
+          <span class="fit-fallback">FIT 02</span>
+          <span class="fit-tag">FIT 02</span>
+        </a>
+
+        <a class="fit-card" href="#fit-3" data-fit="fit-3">
+          <img src="./Fit3.png" data-base="Fit3" alt="Fit 03" loading="eager">
+          <span class="fit-fallback">FIT 03</span>
+          <span class="fit-tag">FIT 03</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Tela interna dos códigos do Fit selecionado -->
+    <section id="detail-view" class="fit-detail" aria-label="Códigos do Fit">
+      <div class="back-bar">
+        <button type="button" class="btn-back" id="btn-back">&larr; VOLTAR</button>
+      </div>
+
+      <div class="detail-layout">
+        <div class="detail-photo">
+          <img id="detail-img" src="./Fit1.png" alt="Foto do Fit">
+        </div>
+
+        <div>
+          <div class="detail-header">
+            <h1 class="detail-title" id="detail-title">FIT 01</h1>
+            <p class="detail-subtitle">Copie o código da peça abaixo e cole na área de busca da Shopee.</p>
+          </div>
+
+          <ul class="items-list" id="items-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var FITS_DATA = {
+        "fit-1": {
+          title: "FIT 01",
+          baseName: "Fit1",
+          items: [
+            { name: "Boné", code: "CLC-ZWZ-NVD" },
+            { name: "Camiseta", code: "BRM-ZBF-MVQ" },
+            { name: "Short", code: "ALY-MRB-HTX" },
+            { name: "Meia", code: "BCJ-QTH-WPB" },
+            { name: "Chinelo", code: "CFN-TMG-ELM" }
+          ]
+        },
+        "fit-2": {
+          title: "FIT 02",
+          baseName: "Fit2",
+          items: [
+            { name: "Moletom", code: "BMU-BMS-VUR" },
+            { name: "Bermuda", code: "BYL-BMS-VWH" },
+            { name: "Meia", code: "BCJ-QTH-WPB" },
+            { name: "Tênis", code: "BYN-EBH-YQF" }
+          ]
+        },
+        "fit-3": {
+          title: "FIT 03",
+          baseName: "Fit3",
+          items: [
+            { name: "Boné", code: "CLC-ZWZ-NVD" },
+            { name: "Casaco", code: "AGG-CSD-NBB" },
+            { name: "Calça", code: "AFU-NPE-KLB" },
+            { name: "Tênis", code: "BZL-ZWZ-RSG" }
+          ]
+        }
+      };
+
+      var gridView = document.getElementById("grid-view");
+      var detailView = document.getElementById("detail-view");
+      var detailImg = document.getElementById("detail-img");
+      var detailTitle = document.getElementById("detail-title");
+      var itemsList = document.getElementById("items-list");
+      var btnBack = document.getElementById("btn-back");
+      var brandHome = document.getElementById("brand-home");
+
+      function attachImageFallback(imgEl, baseName, onAllFailed) {
+        var candidates = [
+          "./" + baseName + ".png",
+          "./" + baseName.toLowerCase() + ".png",
+          "./" + baseName + ".jpeg",
+          "./" + baseName.toLowerCase() + ".jpeg",
+          "./" + baseName + ".jpg",
+          "./" + baseName.toLowerCase() + ".jpg"
+        ];
+        var attempt = 0;
+
+        imgEl.onerror = function () {
+          attempt += 1;
+          if (attempt < candidates.length) {
+            imgEl.src = candidates[attempt];
+          } else {
+            imgEl.onerror = null;
+            if (typeof onAllFailed === "function") {
+              onAllFailed();
+            }
+          }
+        };
+      }
+
+      // Configura fallback nas miniaturas da grade
+      var cards = document.querySelectorAll(".fit-card");
+      for (var i = 0; i < cards.length; i++) {
+        (function (card) {
+          var img = card.querySelector("img");
+          var base = img ? img.getAttribute("data-base") : "";
+          if (img && base) {
+            attachImageFallback(img, base, function () {
+              card.classList.add("img-missing");
+            });
+          }
+
+          card.addEventListener("click", function (e) {
+            e.preventDefault();
+            var fitId = card.getAttribute("data-fit");
+            openFit(fitId, true);
+          });
+        })(cards[i]);
+      }
+
+      function copyText(text, buttonEl) {
+        function markCopied() {
+          buttonEl.textContent = "COPIADO";
+          buttonEl.classList.add("copied");
+          setTimeout(function () {
+            buttonEl.textContent = "COPIAR";
+            buttonEl.classList.remove("copied");
+          }, 1500);
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+            fallbackCopy(text, markCopied);
+          });
+        } else {
+          fallbackCopy(text, markCopied);
+        }
+      }
+
+      function fallbackCopy(text, callback) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          callback();
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      function safeUpdateHash(hashValue) {
+        try {
+          if (hashValue) {
+            history.replaceState(null, "", "#" + hashValue);
+          } else {
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+          }
+        } catch (_) {}
+      }
+
+      function openFit(fitId, updateHistory) {
+        if (!Object.prototype.hasOwnProperty.call(FITS_DATA, fitId)) {
+          closeFit(false);
+          return;
+        }
+
+        var fit = FITS_DATA[fitId];
+        detailTitle.textContent = fit.title;
+        detailImg.alt = fit.title;
+        attachImageFallback(detailImg, fit.baseName, null);
+        detailImg.src = "./" + fit.baseName + ".png";
+
+        // Limpa lista com segurança sem innerHTML
+        while (itemsList.firstChild) {
+          itemsList.removeChild(itemsList.firstChild);
+        }
+
+        for (var i = 0; i < fit.items.length; i++) {
+          (function (item) {
+            var li = document.createElement("li");
+            li.className = "item-row";
+
+            var info = document.createElement("div");
+            info.className = "item-info";
+
+            var nameSpan = document.createElement("span");
+            nameSpan.className = "item-name";
+            nameSpan.textContent = item.name;
+
+            var codeSpan = document.createElement("span");
+            codeSpan.className = "item-code";
+            codeSpan.textContent = item.code;
+
+            info.appendChild(nameSpan);
+            info.appendChild(codeSpan);
+
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn-copy";
+            btn.textContent = "COPIAR";
+            btn.addEventListener("click", function () {
+              copyText(item.code, btn);
+            });
+
+            li.appendChild(info);
+            li.appendChild(btn);
+            itemsList.appendChild(li);
+          })(fit.items[i]);
+        }
+
+        gridView.style.display = "none";
+        detailView.classList.add("is-open");
+        window.scrollTo(0, 0);
+
+        if (updateHistory) {
+          safeUpdateHash(fitId);
+        }
+      }
+
+      function closeFit(updateHistory) {
+        detailView.classList.remove("is-open");
+        gridView.style.display = "block";
+        window.scrollTo(0, 0);
+
+        if (updateHistory) {
+          safeUpdateHash("");
+        }
+      }
+
+      btnBack.addEventListener("click", function () {
+        closeFit(true);
+      });
+
+      brandHome.addEventListener("click", function (e) {
+        e.preventDefault();
+        closeFit(true);
+      });
+
+      function checkInitialHash() {
+        var rawHash = (window.location.hash || "").replace(/^#/, "");
+        if (Object.prototype.hasOwnProperty.call(FITS_DATA, rawHash)) {
+          openFit(rawHash, false);
+        } else {
+          closeFit(false);
+        }
+      }
+
+      window.addEventListener("hashchange", checkInitialHash);
+      checkInitialHash();
+    })();
+  </script>
+</body>
+</html>
