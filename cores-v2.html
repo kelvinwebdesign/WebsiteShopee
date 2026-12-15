@@ -1,0 +1,3507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACHADOSTRACKKRR — Atlas & Laboratório Cromático (Eva Heller)</title>
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+    }
+
+    :root {
+      --bg: #09090A;
+      --surface: #111113;
+      --surface-2: #17171B;
+      --surface-3: #202027;
+      --ink: #F4F3EF;
+      --muted: #9A9AA3;
+      --muted-2: #6E6E78;
+      --border: #26262D;
+      --border-strong: #43434E;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      line-height: 1.48;
+    }
+
+    /* Cabeçalho */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 10, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 13px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Barra de referência bibliográfica */
+    .ref-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ref-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .ref-inner strong {
+      color: var(--ink);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 84px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Controles e filtros */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+      margin-right: 4px;
+    }
+
+    .chip-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .chip-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .chip-dot {
+      width: 9px;
+      height: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .search-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      padding: 7px 11px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--ink);
+    }
+
+    .count-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* Grade de Outfits */
+    .outfits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .outfits-grid.single-mode {
+      grid-template-columns: minmax(0, 580px);
+      justify-content: center;
+    }
+
+    .outfit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-head {
+      padding: 15px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-code {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .card-ratio {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 3px 6px;
+      white-space: nowrap;
+    }
+
+    .ratio-bar {
+      display: flex;
+      width: 100%;
+      height: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ratio-seg {
+      border: none;
+      height: 100%;
+      cursor: pointer;
+      padding: 0;
+      transition: filter 0.14s ease;
+    }
+
+    .ratio-seg:hover {
+      filter: brightness(1.22);
+    }
+
+    /* Faixas verticais cabeça aos pés */
+    .silhouette-stage {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: #0C0C0E;
+    }
+
+    .color-band {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 11px;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
+    }
+
+    .color-band:hover,
+    .color-band:focus-visible {
+      border-color: #FFFFFF;
+      transform: translateX(3px);
+      outline: none;
+      filter: brightness(1.08);
+    }
+
+    .band-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      background: rgba(9, 9, 10, 0.76);
+      color: #F4F3EF;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .band-hex {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.11em;
+      padding: 2px 6px;
+      background: rgba(9, 9, 10, 0.8);
+      color: #D4D4DA;
+    }
+
+    /* Texturas sutis por material */
+    .tex-denim {
+      background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 6px);
+    }
+    .tex-heather {
+      background-image: radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px);
+      background-size: 5px 5px;
+    }
+    .tex-metal {
+      background-image: linear-gradient(105deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.52) 50%, rgba(255,255,255,0.06) 100%);
+    }
+    .tex-leather {
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(0,0,0,0.24) 100%);
+    }
+
+    /* Bloco Eva Heller no card */
+    .heller-card-box {
+      padding: 13px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .heller-chord-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .heller-summary {
+      font-size: 12px;
+      color: #C9C9D1;
+      line-height: 1.5;
+    }
+
+    .heller-mini-rule {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 7px;
+      margin-top: auto;
+    }
+
+    .card-swatches {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 5px 8px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .swatch-btn:hover {
+      border-color: var(--ink);
+      background: var(--surface-3);
+    }
+
+    .swatch-box {
+      width: 10px;
+      height: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .card-footer-actions {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-card-action {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      color: var(--ink);
+      padding: 11px 11px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-card-action:last-child {
+      border-right: none;
+      color: var(--muted);
+    }
+
+    .btn-card-action:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .single-nav {
+      display: none;
+      max-width: 580px;
+      margin: 16px auto 0;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .single-nav.is-visible {
+      display: flex;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 36px 20px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ABA 2: ATLAS DAS 13 CORES */
+    .intro-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+    }
+
+    .intro-banner h2 {
+      font-size: 15px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .intro-banner p {
+      font-size: 13px;
+      color: #C9C9D1;
+      line-height: 1.6;
+    }
+
+    .intro-metrics {
+      border-left: 1px solid var(--border);
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .intro-metrics strong {
+      color: var(--ink);
+    }
+
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .heller-color-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hc-banner {
+      height: 54px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hc-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      background: rgba(9, 9, 10, 0.8);
+      color: #F4F3EF;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .hc-rank {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 3px 7px;
+      background: rgba(9, 9, 10, 0.8);
+      color: #D4D4DA;
+    }
+
+    .hc-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .hc-tagline {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .stat-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .stat-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-3);
+    }
+
+    .stat-fill-fav {
+      height: 100%;
+      background: var(--ink);
+    }
+
+    .stat-fill-rej {
+      height: 100%;
+      background: #9B4D4D;
+    }
+
+    .hc-section-title {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+      margin-bottom: 3px;
+    }
+
+    .hc-text {
+      font-size: 12px;
+      color: #C9C9D1;
+      line-height: 1.5;
+    }
+
+    .hc-chords {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .chord-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      color: #DCDCE2;
+    }
+
+    .hc-foot-btn {
+      border: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .hc-foot-btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* ABA 3: ACORDES CROMÁTICOS & CORES CONTRÁRIAS */
+    .chords-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .chord-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chord-strip {
+      display: flex;
+      height: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chord-strip span {
+      display: block;
+      height: 100%;
+    }
+
+    .chord-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .chord-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .chord-head h3 {
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .opposites-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .opposites-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .opposites-table th,
+    .opposites-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .opposites-table th {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+
+    /* ABA 4: LABORATÓRIO COMBINATÓRIO */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .lab-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lab-box h2 {
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .slot-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .slot-selected {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .palette-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .pick-swatch {
+      width: 25px;
+      height: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .pick-swatch:hover {
+      transform: scale(1.12);
+      border-color: #FFFFFF;
+    }
+
+    .pick-swatch.selected {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    .lab-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lab-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: var(--surface-3);
+    }
+
+    .analysis-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .analysis-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-strong);
+      padding: 4px 8px;
+      color: var(--ink);
+      align-self: flex-start;
+    }
+
+    .saved-section {
+      margin-top: 24px;
+    }
+
+    .saved-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .saved-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saved-strip {
+      display: flex;
+      height: 22px;
+      border: 1px solid var(--border);
+    }
+
+    .saved-strip span {
+      flex: 1;
+    }
+
+    /* Gaveta Lateral de Dossiê */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.is-open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 520px;
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .drawer-top {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drawer-chip {
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .drawer-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .drawer-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    .drawer-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dossier-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dossier-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .dossier-text {
+      font-size: 13px;
+      color: #DDDDE4;
+      line-height: 1.56;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    @media (max-width: 1040px) {
+      .outfits-grid, .atlas-grid, .saved-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .chords-grid, .intro-banner, .lab-layout {
+        grid-template-columns: 1fr;
+      }
+      .intro-metrics {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-left: 0;
+        padding-top: 14px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .outfits-grid, .atlas-grid, .saved-grid {
+        grid-template-columns: 1fr;
+      }
+      .lab-action-row {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <a class="brand" href="#top">ACHADOSTRACKKRR // ATLAS CROMÁTICO</a>
+        <span class="brand-sub">36 CONJUNTOS CURADOS • 13 CORES AUTÔNOMAS • LABORATÓRIO EVA HELLER</span>
+      </div>
+      <nav class="nav-tabs" aria-label="Navegação principal">
+        <button type="button" class="tab-btn active" data-tab="outfits">CONJUNTOS (36)</button>
+        <button type="button" class="tab-btn" data-tab="atlas">ATLAS 13 CORES</button>
+        <button type="button" class="tab-btn" data-tab="chords">ACORDES & CONTRÁRIOS</button>
+        <button type="button" class="tab-btn" data-tab="lab">LABORATÓRIO</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ref-bar">
+    <div class="ref-inner">
+      <span><strong>REFERÊNCIA INTEGRAL:</strong> Eva Heller, <em>A Psicologia das Cores: Como as Cores Afetam a Emoção e a Razão</em> (estudo com 2.000 pessoas, 14–97 anos, Alemanha • Gustavo Gili).</span>
+      <span>CLIQUE EM QUALQUER FAIXA DE COR PARA ABRIR O DOSSIÊ PSICOLÓGICO</span>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- ABA 1: 36 CONJUNTOS CURADOS -->
+    <section class="tab-panel active" id="panel-outfits">
+      <div class="controls-panel">
+        <div class="controls-row">
+          <div class="filter-group" id="category-filters">
+            <span class="filter-label">ESTILO / CLIMA:</span>
+          </div>
+          <div class="search-wrap">
+            <input type="text" id="search-input" class="search-input" placeholder="Buscar cor, acorde, emoção ou ocasião...">
+            <button type="button" class="chip-btn active" id="btn-view-grid">GRADE</button>
+            <button type="button" class="chip-btn" id="btn-view-single">CARD ÚNICO</button>
+          </div>
+        </div>
+        <div class="controls-row">
+          <div class="filter-group" id="color-filters">
+            <span class="filter-label">13 CORES (EVA HELLER):</span>
+          </div>
+          <span class="count-tag" id="results-count">36 CONJUNTOS</span>
+        </div>
+      </div>
+
+      <section class="outfits-grid" id="outfits-grid" aria-label="Catálogo de 36 conjuntos"></section>
+
+      <div class="single-nav" id="single-nav">
+        <button type="button" class="chip-btn" id="btn-prev">&larr; ANTERIOR</button>
+        <span class="count-tag" id="single-counter">01 / 36</span>
+        <button type="button" class="chip-btn" id="btn-next">PRÓXIMO &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ABA 2: ATLAS DAS 13 CORES AUTÔNOMAS -->
+    <section class="tab-panel" id="panel-atlas">
+      <div class="intro-banner">
+        <div>
+          <h2>As 13 Cores Psicológicas Autônomas de Eva Heller</h2>
+          <p>
+            Na obra de Eva Heller, as associações entre cores e sentimentos não são acidentais nem meras questões de gosto: resultam de experiências universais enraizadas na linguagem e no pensamento. Enquanto a óptica foca primárias e secundárias, a psicologia opera com <strong>13 cores independentes</strong> — incluindo Preto, Branco, Ouro, Prata, Marrom, Cinza e Rosa. Nenhuma cor age isoladamente: o sentido real nasce do <strong>acorde cromático</strong> formado pelas peças que convivem no mesmo conjunto.
+          </p>
+        </div>
+        <div class="intro-metrics">
+          <div><strong>Pesquisa empírica:</strong> 2.000 participantes (14 a 97 anos, Alemanha)</div>
+          <div><strong>Cor mais querida:</strong> Azul (45% preferência / 1% rejeição)</div>
+          <div><strong>Mais rejeitada isolada:</strong> Marrom (20% rejeição / 1% preferência)</div>
+          <div><strong>Nota metodológica:</strong> índices refletem a amostra do estudo; iluminação e cultura local modulam a leitura.</div>
+        </div>
+      </div>
+      <div class="atlas-grid" id="atlas-grid"></div>
+    </section>
+
+    <!-- ABA 3: ACORDES CROMÁTICOS & CORES CONTRÁRIAS -->
+    <section class="tab-panel" id="panel-chords">
+      <div class="intro-banner">
+        <div>
+          <h2>Acordes Cromáticos &amp; Cores Contrárias</h2>
+          <p>
+            Um <strong>acorde cromático</strong> é a combinação de 2 a 5 cores associadas a um mesmo sentimento ou conceito. O mesmo vermelho muda completamente de significado ao lado do rosa e branco (amor), do preto (perigo e proibido) ou do ouro e violeta (nobreza e luxo). Abaixo estão os grandes acordes mapeados por Eva Heller — clique em <strong>TESTAR NO LABORATÓRIO</strong> para carregar o acorde como outfit editável.
+          </p>
+        </div>
+        <div class="intro-metrics">
+          <div><strong>Regra da Negação:</strong> o preto inverte o sentido positivo de muitas cores</div>
+          <div><strong>A Simpatia:</strong> azul 25% · verde 18% · vermelho 13% · amarelo 12%</div>
+          <div><strong>O Original:</strong> violeta 23% · laranja 19% · prata 12% · ouro 10% · rosa 9%</div>
+          <div><strong>O Moderno:</strong> prata 18% · preto 15% · branco 14% · azul 12% · laranja 11%</div>
+        </div>
+      </div>
+
+      <div class="chords-grid" id="chords-grid"></div>
+
+      <div class="opposites-table-wrap">
+        <table class="opposites-table" aria-label="Pares de cores contrárias psicológicas">
+          <thead>
+            <tr>
+              <th>Par Contrário (Eva Heller)</th>
+              <th>Tensão Psicológica</th>
+              <th>Como Usar no Outfit sem Conflito</th>
+            </tr>
+          </thead>
+          <tbody id="opposites-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ABA 4: LABORATÓRIO COMBINATÓRIO -->
+    <section class="tab-panel" id="panel-lab">
+      <div class="lab-layout">
+        <div class="lab-box">
+          <h2>Laboratório Combinatório (5 Peças • 28 Tons)</h2>
+          <div class="lab-presets" id="lab-presets"></div>
+          <div id="lab-slots"></div>
+          <div class="lab-action-row">
+            <button type="button" class="btn-secondary" id="btn-lab-random">SORTEAR 60/30/10</button>
+            <button type="button" class="btn-secondary" id="btn-lab-sandwich">REGRA DO SANDUÍCHE</button>
+          </div>
+          <div class="lab-action-row">
+            <button type="button" class="btn-primary" id="btn-lab-save">SALVAR CONJUNTO</button>
+            <button type="button" class="btn-primary" id="btn-lab-png">BAIXAR PNG (1080×1350)</button>
+          </div>
+        </div>
+
+        <div class="lab-box">
+          <h2>Prévia &amp; Diagnóstico Eva Heller em Tempo Real</h2>
+          <div class="ratio-bar" id="lab-ratio-bar"></div>
+          <div class="silhouette-stage" id="lab-stage"></div>
+          <div class="analysis-panel" id="lab-analysis"></div>
+        </div>
+      </div>
+
+      <div class="saved-section">
+        <div class="controls-row">
+          <span class="filter-label">CONJUNTOS SALVOS LOCALMENTE</span>
+          <button type="button" class="chip-btn" id="btn-clear-saved">LIMPAR SALVOS</button>
+        </div>
+        <div class="saved-grid" id="saved-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Gaveta Lateral de Dossiê -->
+  <div class="drawer-backdrop" id="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <aside class="drawer">
+      <div class="drawer-top">
+        <div class="drawer-id">
+          <div class="drawer-chip" id="drawer-chip"></div>
+          <div>
+            <h2 class="drawer-title" id="drawer-title">DOSSIÊ</h2>
+            <div class="drawer-sub" id="drawer-sub">EVA HELLER</div>
+          </div>
+        </div>
+        <button type="button" class="chip-btn" id="btn-close-drawer">FECHAR [ESC]</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast">CONCLUÍDO</div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. AS 13 CORES AUTÔNOMAS DE EVA HELLER (A Psicologia das Cores)
+      ===================================================================== */
+      var HELLER_13 = {
+        azul: {
+          id: "azul",
+          name: "Azul",
+          hex: "#1E4B8F",
+          favPct: 45,
+          rejPct: 1,
+          opposite: "Vermelho (calor/paixão) e Laranja (proximidade/extroversão)",
+          tagline: "A cor predileta universal (46% dos homens, 44% das mulheres): simpatia, harmonia, fidelidade e virtudes intelectuais.",
+          positive: "Simpatia, harmonia, fidelidade, confiança, paz, inteligência, ciência, concentração, independência, frescor e profundidade.",
+          negative: "Frieza emocional, distância excessiva, melancolia e rigidez quando usada sem contraponto luminoso ou quente.",
+          fashionNote: "Do azul-marinho ao jeans claro, é a cor de menor rejeição (1%) e maior aceitação social. Comunica confiabilidade imediata e foco intelectual sem agressividade.",
+          chords: [
+            "Simpatia: Azul (25%) + Verde (18%) + Vermelho (13%) + Amarelo (12%)",
+            "Inteligência & Ciência: Azul + Branco + Prata",
+            "Frieza & Distância: Azul + Cinza + Branco + Prata",
+            "O Moderno: Prata (18%) + Preto (15%) + Branco (14%) + Azul (12%) + Laranja (11%)"
+          ]
+        },
+        verde: {
+          id: "verde",
+          name: "Verde",
+          hex: "#2B5B3F",
+          favPct: 15,
+          rejPct: 7,
+          opposite: "Violeta (artificialidade) e Vermelho (agitação/paixão)",
+          tagline: "A cor intermediária da esperança, da natureza, da fertilidade, da burguesia e do equilíbrio.",
+          positive: "Esperança, natureza, saúde, segurança, abrigo, frescor, tolerância, estabilidade, crescimento e prosperidade.",
+          negative: "Imaturidade, veneno, inveja, acidez ou aspecto doentio (sobretudo em tons amarelo-esverdeados ou misturados com preto/cinza).",
+          fashionNote: "Atua como ponte natural entre cores quentes e frias. Verdes profundos (oliva, floresta, musgo, esmeralda) evocam abrigo, dinheiro/burguesia e utilitarismo refinado.",
+          chords: [
+            "Naturalidade & Aconchego: Verde + Marrom + Bege + Branco",
+            "Simpatia & Frescor: Azul + Verde + Branco + Amarelo",
+            "Prosperidade Clássica: Verde Esmeralda + Ouro + Off-White",
+            "Alerta Ácido (evitar): Verde Amarelado + Preto + Cinza (veneno/ciúme)"
+          ]
+        },
+        vermelho: {
+          id: "vermelho",
+          name: "Vermelho",
+          hex: "#9E1B24",
+          favPct: 12,
+          rejPct: 4,
+          opposite: "Azul (calma/frieza intelectual) e Verde (equilíbrio)",
+          tagline: "A cor de todas as paixões — do amor ao ódio; cor dos reis, da felicidade, da força e do perigo.",
+          positive: "Amor, paixão, coragem, energia vital, calor, extroversão, proximidade, alegria de viver, nobreza e felicidade.",
+          negative: "Ódio, agressividade, guerra, proibição e perigo — Heller mostra que o preto converte a paixão do vermelho em perigo e proibido.",
+          fashionNote: "Captura o olhar antes de qualquer outra cor. Em 30% no carmim vivo gera presença imediata; escurecido para bordô/vinho desacelera a urgência e entrega intensidade noturna madura.",
+          chords: [
+            "Amor & Proximidade: Vermelho + Rosa + Branco",
+            "Perigo & Proibido: Vermelho + Preto",
+            "Sensualidade: Vermelho + Violeta + Rosa",
+            "Luxo & Realeza: Vermelho + Ouro + Preto + Violeta"
+          ]
+        },
+        preto: {
+          id: "preto",
+          name: "Preto",
+          hex: "#141416",
+          favPct: 10,
+          rejPct: 7,
+          opposite: "Branco (leveza, começo, inocência e clareza)",
+          tagline: "A cor do poder, da violência, da morte e da elegância — predileta dos designers e dos jovens.",
+          positive: "Elegância absoluta, objetividade, individualidade, sofisticação, poder, modernidade e renúncia ao excesso.",
+          negative: "Luto, negação, dureza, peso e brutalidade — o preto é a cor da negação que transforma amor em ódio e alegria em egoísmo.",
+          fashionNote: "Heller faz um alerta precioso para moda: sem condições impecáveis (corte, tecido limpo, sem desbotamento involuntário), o preto logo perde sua elegância. Misturar texturas eleva o all-black.",
+          chords: [
+            "Elegância Clássica: Preto + Prata + Ouro + Branco",
+            "Perigo & Proibido: Preto + Vermelho",
+            "Egoísmo & Alerta: Preto + Amarelo",
+            "Mistério & Introversão: Preto + Violeta"
+          ]
+        },
+        amarelo: {
+          id: "amarelo",
+          name: "Amarelo",
+          hex: "#D6A72C",
+          favPct: 6,
+          rejPct: 7,
+          opposite: "Violeta (introspecção/misticismo) e Azul (profundidade calma)",
+          tagline: "A cor mais contraditória: otimismo, iluminação e entendimento versus ciúme, inveja e traição.",
+          positive: "Otimismo, alegria, entendimento, criatividade, iluminação, jovialidade, verão, calor e recreação.",
+          negative: "Inveja, ciúme, hipocrisia, egoísmo, traição, acidez e advertência (sobretudo ao lado de preto, cinza ou verde ácido).",
+          fashionNote: "Extremamente sensível à cor vizinha: o amarelo-ocre ou mostarda junto do azul marinho transmite inteligência acolhedora; o amarelo vivo com preto cria código de advertência urbana.",
+          chords: [
+            "Recreação & Otimismo: Amarelo + Laranja + Vermelho + Azul",
+            "Leveza Solar: Amarelo + Branco + Azul Claro",
+            "Egoísmo & Advertência: Amarelo + Preto + Cinza",
+            "Ciúme & Inveja: Amarelo + Verde + Preto + Cinza"
+          ]
+        },
+        violeta: {
+          id: "violeta",
+          name: "Violeta",
+          hex: "#4C2C69",
+          favPct: 3,
+          rejPct: 10,
+          opposite: "Amarelo (clareza solar) e Verde (naturalidade)",
+          tagline: "Cor mista de sentimentos ambivalentes: poder histórico (púrpura), magia, vaidade, singularidade e originalidade.",
+          positive: "Originalidade (líder com 23%), inconformismo, singularidade, ousadia criativa, mistério, magia e sofisticação incomum.",
+          negative: "Artificialidade, ambiguidade, vaidade excessiva ou excentricidade forçada quando falta firmeza no corte.",
+          fashionNote: "Por ser rara na natureza, ninguém veste violeta por acaso. Heller aponta que quem usa violeta busca distinção consciente — exige caimento firme para a cor não dominar quem veste.",
+          chords: [
+            "O Original: Violeta (23%) + Laranja (19%) + Prata (12%) + Ouro (10%) + Rosa (9%)",
+            "Mistério & Introversão: Violeta + Preto",
+            "Luxo & Pompa: Violeta + Ouro + Vermelho + Preto",
+            "Sensualidade Incomum: Violeta + Vermelho + Rosa"
+          ]
+        },
+        laranja: {
+          id: "laranja",
+          name: "Laranja",
+          hex: "#C95B24",
+          favPct: 3,
+          rejPct: 8,
+          opposite: "Azul (frieza, calma e introspecção)",
+          tagline: "A cor subestimada: diversão, sociabilidade, aroma, transformação, outono e espírito pouco convencional.",
+          positive: "Sociabilidade, extroversão, diversão, energia, calor, entusiasmo, originalidade (19%), sabor e transformação.",
+          negative: "Intrusividade, barulho visual, artificialidade e sensação de produto barato quando usado puro sem âncora neutra.",
+          fashionNote: "No vestuário, brilha no 'tipo Outono' (terracota, ferrugem, canela) com marrom, verde musgo ou jeans azul — perde o caráter estridente e ganha magnetismo orgânico.",
+          chords: [
+            "O Original: Violeta (23%) + Laranja (19%) + Prata (12%)",
+            "O Moderno: Prata (18%) + Preto (15%) + Branco (14%) + Azul (12%) + Laranja (11%)",
+            "Aconchego de Outono: Laranja Terracota + Marrom + Verde",
+            "Energia Esportiva: Laranja + Grafite + Prata"
+          ]
+        },
+        branco: {
+          id: "branco",
+          name: "Branco",
+          hex: "#F2F1EC",
+          favPct: 2,
+          rejPct: 1,
+          opposite: "Preto (peso, poder, negação e final)",
+          tagline: "A cor da pureza, da inocência, do silêncio, da leveza, da exatidão e do começo.",
+          positive: "Pureza, limpeza, leveza máxima, honestidade, clareza, exatidão, início, paz e frescor visual.",
+          negative: "Vazio, frieza estéril ou rigidez clínica quando usado em bloco único sem variação tonal ou textura.",
+          fashionNote: "É psicologicamente a cor mais leve de todas. Heller observa como o off-white/creme humaniza a pureza do branco óptico, trazendo elegância quente sem rigor hospitalar.",
+          chords: [
+            "Leveza & Frescor: Branco + Azul Claro + Prata + Amarelo",
+            "Elegância Limpa: Branco + Preto + Prata + Ouro",
+            "O Moderno: Prata (18%) + Preto (15%) + Branco (14%) + Azul (12%)",
+            "Ternura & Delicadeza: Branco + Rosa + Prata"
+          ]
+        },
+        rosa: {
+          id: "rosa",
+          name: "Rosa",
+          hex: "#CFA0A8",
+          favPct: 2,
+          rejPct: 17,
+          opposite: "Preto (dureza/agressividade) e Marrom (rusticidade pesada)",
+          tagline: "A mistura de opostos (vermelho quente + branco neutro): charme, cortesia, ternura e virtudes do meio-termo.",
+          positive: "Charme, cortesia, ternura, suavidade, amabilidade, romantismo, sensibilidade e força não-bruta.",
+          negative: "Rejeição cultural alta entre homens jovens (17% geral), e associação a artificialidade/vulgaridade apenas no rosa-choque estridente.",
+          fashionNote: "Fato histórico trazido por Heller: o rosa já foi cor masculina (derivada do vermelho guerreiro). Em tom rosa chá/poeira com grafite ou jeans reto, entrega sofisticação segura e zero fragilidade.",
+          chords: [
+            "Amor & Ternura: Rosa + Vermelho + Branco",
+            "Delicadeza Urbana: Rosa Chá + Grafite + Branco",
+            "O Original: Violeta (23%) + Laranja (19%) + Prata (12%) + Ouro (10%) + Rosa (9%)",
+            "Suavidade Solar: Rosa Claro + Jeans Claro + Off-White"
+          ]
+        },
+        marrom: {
+          id: "marrom",
+          name: "Marrom",
+          hex: "#5A3D2B",
+          favPct: 1,
+          rejPct: 20,
+          opposite: "Branco (pureza/leveza) e Rosa (delicadeza)",
+          tagline: "A cor mais rejeitada isoladamente (20%) — e ainda assim o símbolo máximo do aconchego, da terra e dos materiais reais.",
+          positive: "Aconchego, segurança, naturalidade, rusticidade, robustez, materiais orgânicos (madeira, couro, algodão cru) e sabor (café, cacau).",
+          negative: "Antiquado, pesado, monótono, feio ou preguiçoso quando combinado com cinza, preto e violeta sem pontos de luz.",
+          fashionNote: "Paradoxo central do livro: embora rejeitada em abstrato, é onipresente em roupas e interiores. Misturar azul+laranja ou verde+vermelho gera marrom — por isso ele harmoniza tão bem com esses tons e com off-white.",
+          chords: [
+            "Aconchego Clássico: Marrom + Verde + Laranja + Amarelo",
+            "Terra Iluminada: Marrom Café + Off-White + Prata",
+            "Naturalidade Utilitária: Bege Areia + Verde Floresta + Preto",
+            "Zona de Peso (evitar sem luz): Marrom + Cinza + Preto + Violeta"
+          ]
+        },
+        cinza: {
+          id: "cinza",
+          name: "Cinza",
+          hex: "#6F737A",
+          favPct: 1,
+          rejPct: 14,
+          opposite: "Laranja/Vermelho (vitalidade e extroversão)",
+          tagline: "O que resta depois que o fogo apaga: nem quente nem frio, o neutro da modéstia, da reflexão e da sobriedade.",
+          positive: "Neutralidade, modéstia, discrição, sobriedade, reflexão, equilíbrio técnico e versatilidade como fundo.",
+          negative: "Tédio, solidão, indecisão, mediocridade, conformismo e monotonia (14% de rejeição quando domina sem contraste).",
+          fashionNote: "Heller define o prata como 'o cinzento enobrecido'. Na moda, texturas (moletom mescla, jeans estonado, lã) e contraste com azul marinho, bordô ou prata transformam o cinza em sofisticação arquitetônica.",
+          chords: [
+            "Sobriedade Racional: Cinza Mescla + Azul Marinho + Branco",
+            "Cinzento Enobrecido: Grafite + Cinza Mescla + Prata",
+            "Contraste Contemporâneo: Grafite + Bordô + Off-White",
+            "Zona de Tédio (evitar): Cinza liso total sem textura nem ponto claro"
+          ]
+        },
+        ouro: {
+          id: "ouro",
+          name: "Ouro",
+          hex: "#C59B38",
+          favPct: 1,
+          rejPct: 3,
+          opposite: "Cinza (modéstia/ausência de brilho)",
+          tagline: "A cor da durabilidade, da beleza, do luxo, da pompa, do prestígio e do valor ideal.",
+          positive: "Luxo, nobreza, felicidade, prestígio, durabilidade, solenidade, brilho solar e valor permanente.",
+          negative: "Ostentação, pretensão, materialismo ou cafonice quando usado em áreas grandes demais.",
+          fashionNote: "No outfit, funciona com máxima eficácia em 5% a 10% (relógio, anel, corrente fina, fivela) sobre preto, verde escuro, azul marinho ou off-white (cuja temperatura quente conversa melhor com o dourado do que o branco frio).",
+          chords: [
+            "Luxo & Solenidade: Ouro + Preto + Vermelho + Violeta",
+            "Elegância Quente: Ouro + Preto + Off-White",
+            "Prosperidade Clássica: Ouro + Verde Esmeralda + Creme",
+            "Nobreza Náutica: Ouro + Azul Marinho + Off-White"
+          ]
+        },
+        prata: {
+          id: "prata",
+          name: "Prata",
+          hex: "#BFC5CC",
+          favPct: 1,
+          rejPct: 2,
+          opposite: "Marrom (rusticidade terrosa e lentidão)",
+          tagline: "A cor mais veloz: brilho moderno, tecnologia, clareza intelectual e o cinzento enobrecido.",
+          positive: "Modernidade (líder com 18%), velocidade, dinamismo, precisão, tecnologia, elegância mais pessoal que o dourado e clareza.",
+          negative: "Frieza excessiva ou sensação de 'sempre segundo lugar' quando compete diretamente com o ouro.",
+          fashionNote: "Heller destaca que o prata é mais pessoal, moderno e esportivo que o ouro. Em 5% a 10% (aço inox, zíperes, detalhes refletivos do tênis), finaliza qualquer paleta urbana, escura ou fria.",
+          chords: [
+            "O Moderno: Prata (18%) + Preto (15%) + Branco (14%) + Azul (12%) + Laranja (11%)",
+            "Elegância Moderna: Prata + Preto + Branco",
+            "Inteligência & Precisão: Prata + Azul + Branco",
+            "Velocidade Urbana: Prata + Grafite + Cinza Mescla"
+          ]
+        }
+      };
+
+      /* =====================================================================
+         2. 28 TONS DE VESTUÁRIO MAPEADOS ÀS 13 CORES DE EVA HELLER
+      ===================================================================== */
+      var SHADES = {
+        "preto":           { name: "Preto Absoluto",      hex: "#141416", hellerId: "preto",    tex: "" },
+        "preto-lavado":    { name: "Preto Estonado",      hex: "#252529", hellerId: "preto",    tex: "tex-denim" },
+        "grafite":         { name: "Grafite Chumbo",      hex: "#3A3D43", hellerId: "cinza",    tex: "tex-denim" },
+        "cinza-mescla":    { name: "Cinza Mescla",        hex: "#9A9DA2", hellerId: "cinza",    tex: "tex-heather" },
+        "cinza-claro":     { name: "Cinza Gelo",          hex: "#C8CBD1", hellerId: "cinza",    tex: "" },
+        "branco":          { name: "Branco Puro",         hex: "#F7F7F5", hellerId: "branco",   tex: "" },
+        "off-white":       { name: "Off-White / Creme",   hex: "#ECE7DC", hellerId: "branco",   tex: "" },
+        "azul-marinho":    { name: "Azul Marinho",        hex: "#192841", hellerId: "azul",     tex: "" },
+        "azul-royal":      { name: "Azul Royal",          hex: "#2155A4", hellerId: "azul",     tex: "" },
+        "azul-petroleo":   { name: "Azul Petróleo",       hex: "#1D4D5F", hellerId: "azul",     tex: "" },
+        "jeans-claro":     { name: "Jeans Claro",         hex: "#8FAAC4", hellerId: "azul",     tex: "tex-denim" },
+        "marrom-cafe":     { name: "Marrom Café",         hex: "#4A3525", hellerId: "marrom",   tex: "tex-leather" },
+        "marrom-choco":    { name: "Marrom Chocolate",    hex: "#64442E", hellerId: "marrom",   tex: "" },
+        "caramelo":        { name: "Caramelo / Camelo",   hex: "#A57548", hellerId: "marrom",   tex: "tex-leather" },
+        "bege-areia":      { name: "Bege Areia / Cáqui",  hex: "#C7B69B", hellerId: "marrom",   tex: "tex-denim" },
+        "verde-floresta":  { name: "Verde Floresta",      hex: "#213A2C", hellerId: "verde",    tex: "" },
+        "verde-oliva":     { name: "Verde Oliva",         hex: "#55613C", hellerId: "verde",    tex: "" },
+        "verde-esmeralda": { name: "Verde Esmeralda",     hex: "#175C46", hellerId: "verde",    tex: "" },
+        "verde-salvia":    { name: "Verde Sálvia",        hex: "#8FA38B", hellerId: "verde",    tex: "" },
+        "bordo":           { name: "Bordô / Vinho",       hex: "#5B1E28", hellerId: "vermelho", tex: "" },
+        "vermelho":        { name: "Vermelho Carmim",     hex: "#A61C24", hellerId: "vermelho", tex: "" },
+        "amarelo-ocre":    { name: "Amarelo Ocre",        hex: "#C6952B", hellerId: "amarelo",  tex: "" },
+        "amarelo-solar":   { name: "Amarelo Solar",       hex: "#E5BE35", hellerId: "amarelo",  tex: "" },
+        "laranja-terra":   { name: "Laranja Terracota",   hex: "#BA5228", hellerId: "laranja",  tex: "" },
+        "laranja-vivo":    { name: "Laranja Vibrante",    hex: "#E2661D", hellerId: "laranja",  tex: "" },
+        "violeta":         { name: "Violeta Púrpura",     hex: "#4B296B", hellerId: "violeta",  tex: "" },
+        "lilas":           { name: "Lilás / Lavanda",     hex: "#A892C4", hellerId: "violeta",  tex: "" },
+        "rosa-cha":        { name: "Rosa Chá",            hex: "#C996A0", hellerId: "rosa",     tex: "" },
+        "rosa-claro":      { name: "Rosa Claro",          hex: "#E5B8C2", hellerId: "rosa",     tex: "" },
+        "prata":           { name: "Prata / Aço Inox",    hex: "#C4C9D0", hellerId: "prata",    tex: "tex-metal" },
+        "ouro":            { name: "Ouro / Dourado",      hex: "#C99F3B", hellerId: "ouro",     tex: "tex-metal" }
+      };
+
+      /* =====================================================================
+         3. 36 CONJUNTOS CURADOS COM LEITURA INTEGRAL DE EVA HELLER
+      ===================================================================== */
+      var OUTFITS = [
+        {
+          id: "01", title: "Terra & Creme", category: "TERROSOS", mood: "Aconchego Iluminado", ratioLabel: "60 / 30 / 10",
+          ratio: [{ shade: "marrom-cafe", pct: 60 }, { shade: "off-white", pct: 30 }, { shade: "prata", pct: 10 }],
+          bands: [
+            { part: "Boné Sarja", shade: "marrom-cafe", height: 28 },
+            { part: "Camiseta Boxy", shade: "off-white", height: 70 },
+            { part: "Corrente Inox", shade: "prata", height: 18 },
+            { part: "Calça Cargo / Sarja", shade: "marrom-cafe", height: 86 },
+            { part: "Tênis Sola Reta", shade: "off-white", height: 34 }
+          ],
+          chordTitle: "Aconchego Iluminado",
+          psychology: "Heller mostra que o marrom é a cor mais rejeitada em abstrato (20%), mas simboliza terra, materiais naturais e segurança. O off-white em 30% dissolve qualquer peso antiquado e traz clareza.",
+          balanceTip: "Use prata no acessório para modernizar a base rústica e repita o marrom no topo e na calça (sanduíche visual).",
+          occasions: "Dia a dia urbano, cafés, encontros diurnos e minimalismo quente."
+        },
+        {
+          id: "02", title: "Bordô & Grafite Estonado", category: "NOTURNO", mood: "Paixão Contida", ratioLabel: "60 / 30 / 10",
+          ratio: [{ shade: "grafite", pct: 60 }, { shade: "bordo", pct: 30 }, { shade: "off-white", pct: 10 }],
+          bands: [
+            { part: "Touca / Boné", shade: "preto", height: 28 },
+            { part: "Moletom / Tee Boxy", shade: "bordo", height: 70 },
+            { part: "Corrente Prata", shade: "prata", height: 18 },
+            { part: "Jeans Baggy Estonado", shade: "grafite", height: 84 },
+            { part: "Tênis / Detalhe", shade: "off-white", height: 36 }
+          ],
+          chordTitle: "Intensidade Madura",
+          psychology: "O vermelho concentra todas as paixões; ao escurecer para o bordô sobre grafite estonado, a urgência agressiva se transforma em presença densa, sedutora e controlada.",
+          balanceTip: "O grafite texturizado impede que o cinza soe monótono, enquanto o off-white nos pés dá leveza ao bloco escuro.",
+          occasions: "Saídas noturnas, bares, shows e clima ameno."
+        },
+        {
+          id: "03", title: "Azul Navy & Cinza Mescla", category: "CLASSICOS", mood: "Confiança & Razão", ratioLabel: "60 / 30 / 10",
+          ratio: [{ shade: "cinza-mescla", pct: 60 }, { shade: "azul-marinho", pct: 30 }, { shade: "branco", pct: 10 }],
+          bands: [
+            { part: "Boné Navy", shade: "azul-marinho", height: 28 },
+            { part: "Moletom / Nylon", shade: "azul-marinho", height: 72 },
+            { part: "Calça Wide Moletom", shade: "cinza-mescla", height: 90 },
+            { part: "Meia Alta + Tênis", shade: "branco", height: 46 }
+          ],
+          chordTitle: "Harmonia Racional",
+          psychology: "Apoiado na cor favorita universal (azul, 45% de preferência e 1% de rejeição), o visual comunica simpatia, calma intelectual e confiança. O branco acrescenta exatidão.",
+          balanceTip: "Concentrar o azul marinho perto do rosto combate o risco de apatia do cinza (14% de rejeição quando usado sem estrutura).",
+          occasions: "Faculdade, trabalho criativo, viagens e dias nublados."
+        },
+        {
+          id: "04", title: "Areia & Verde Floresta", category: "TERROSOS", mood: "Abrigo & Naturalidade", ratioLabel: "60 / 30 / 10",
+          ratio: [{ shade: "bege-areia", pct: 60 }, { shade: "verde-floresta", pct: 30 }, { shade: "preto", pct: 10 }],
+          bands: [
+            { part: "Boné Areia", shade: "bege-areia", height: 28 },
+            { part: "Corta-Vento / Tee", shade: "verde-floresta", height: 72 },
+            { part: "Shoulder Bag", shade: "preto", height: 18 },
+            { part: "Calça Cargo / Carpenter", shade: "bege-areia", height: 82 },
+            { part: "Tênis Runner", shade: "preto", height: 36 }
+          ],
+          chordTitle: "Naturalidade & Segurança",
+          psychology: "Verde e tons terrosos formam no livro de Heller o acorde principal da naturalidade, da saúde e do abrigo — zero artificialidade e estabilidade emocional imediata.",
+          balanceTip: "Os 10% de preto nos acessórios e no calçado injetam precisão urbana (gorpcore) para não parecer uniforme de campo.",
+          occasions: "Passeios diurnos, ar livre, streetwear utilitário e meia-estação."
+        },
+        {
+          id: "05", title: "Jeans Claro & Branco Puro", category: "FRESH", mood: "Leveza & Simpatia", ratioLabel: "60 / 30 / 10",
+          ratio: [{ shade: "jeans-claro", pct: 60 }, { shade: "branco", pct: 30 }, { shade: "preto", pct: 10 }],
+          bands: [
+            { part: "Óculos Escuro", shade: "preto", height: 24 },
+            { part: "Camiseta Boxy Branca", shade: "branco", height: 72 },
+            { part: "Jorts / Baggy Claro", shade: "jeans-claro", height: 90 },
+            { part: "Meia + Tênis", shade: "branco", height: 50 }
+          ],
+          chordTitle: "Frescor & Simpatia",
+          psychology: "Azul e branco são os dois pilares da leveza, da limpeza e da simpatia na pesquisa de Heller (ambos com apenas 1% de rejeição). Evocam céu claro e acessibilidade.",
+          balanceTip: "Um pequeno ponto de preto (óculos ou detalhe do tênis) garante definição gráfica sob luz forte de verão.",
+          occasions: "Verão, finais de semana diurnos e rolês ao ar livre."
+        },
+        {
+          id: "06", title: "All-Black Texturizado", category: "MONOCROMATICO", mood: "Individualidade & Poder", ratioLabel: "85 / 10 / 5",
+          ratio: [{ shade: "preto", pct: 85 }, { shade: "grafite", pct: 10 }, { shade: "prata", pct: 5 }],
+          bands: [
+            { part: "Jaqueta Workwear Sarja", shade: "preto", height: 50 },
+            { part: "Camiseta Chumbo", shade: "grafite", height: 38 },
+            { part: "Corrente + Anel", shade: "prata", height: 18 },
+            { part: "Calça Parachute Nylon", shade: "preto", height: 84 },
+            { part: "Tênis Chunky", shade: "preto", height: 46 }
+          ],
+          chordTitle: "Renúncia às Cores (Designers)",
+          psychology: "Heller define o preto como a cor predileta dos designers e dos jovens: ao renunciar às cores, corte e textura assumem o protagonismo. Mas adverte: sem acabamento impecável, o preto logo perde sua elegância.",
+          balanceTip: "Misture sarja, algodão estonado e nylon + 5% de prata para afastar qualquer leitura fúnebre ou pesada.",
+          occasions: "Eventos criativos, noite, galerias e presença minimalista."
+        },
+        {
+          id: "07", title: "Preto, Branco & Prata", category: "CLASSICOS", mood: "Elegância Absoluta", ratioLabel: "60 / 30 / 10",
+          ratio: [{ shade: "preto", pct: 60 }, { shade: "branco", pct: 30 }, { shade: "prata", pct: 10 }],
+          bands: [
+            { part: "Boné / Óculos", shade: "preto", height: 26 },
+            { part: "Camiseta Estruturada", shade: "branco", height: 70 },
+            { part: "Relógio / Corrente", shade: "prata", height: 20 },
+            { part: "Calça Reta / Alfaiataria", shade: "preto", height: 84 },
+            { part: "Tênis P&B", shade: "preto", height: 36 }
+          ],
+          chordTitle: "Acorde Clássico da Elegância",
+          psychology: "É o núcleo exato do acorde da elegância em Eva Heller: objetividade soberana do preto, exatidão do branco e brilho moderno do prata — mais pessoal e contemporâneo que o dourado.",
+          balanceTip: "No contraste máximo entre preto e branco, golas firmes e tecido bem passado fazem toda a diferença.",
+          occasions: "Versatilidade total: do trabalho moderno a eventos noturnos."
+        },
+        {
+          id: "08", title: "Verde Oliva, Preto & Prata", category: "NOTURNO", mood: "Equilíbrio Blindado", ratioLabel: "60 / 30 / 10",
+          ratio: [{ shade: "preto", pct: 60 }, { shade: "verde-oliva", pct: 30 }, { shade: "prata", pct: 10 }],
+          bands: [
+            { part: "Touca Canelada", shade: "preto", height: 28 },
+            { part: "Camiseta Oversized", shade: "verde-oliva", height: 72 },
+            { part: "Corrente Prata", shade: "prata", height: 18 },
+            { part: "Jeans Baggy Preto", shade: "preto", height: 82 },
+            { part: "Tênis Preto c/ Branco", shade: "preto", height: 36 }
+          ],
+          chordTitle: "Calma Urbana",
+          psychology: "O verde ocupa o centro entre razão e emoção. Cercado por preto em cima e embaixo, troca o aspecto bucólico por postura urbana segura e contemporânea.",
+          balanceTip: "Fique no oliva dessaturado: verdes amarelados ácidos junto ao preto ativam a associação negativa de veneno e ciúme descrita por Heller.",
+          occasions: "Streetwear diário, gravações de conteúdo e noites informais."
+        },
+        {
+          id: "09", title: "Vermelho Carmim & Preto", category: "OUSADOS", mood: "Perigo & Transgressão", ratioLabel: "60 / 30 / 10",
+          ratio: [{ shade: "preto", pct: 60 }, { shade: "vermelho", pct: 30 }, { shade: "branco", pct: 10 }],
+          bands: [
+            { part: "Boné Preto", shade: "preto", height: 26 },
+            { part: "Jaqueta / Hoodie", shade: "vermelho", height: 72 },
+            { part: "Camiseta Interna", shade: "branco", height: 18 },
+            { part: "Calça Baggy Preta", shade: "preto", height: 84 },
+            { part: "Tênis Preto / Vermelho", shade: "preto", height: 36 }
+          ],
+          chordTitle: "Perigo & Proibido (Heller)",
+          psychology: "No capítulo do Vermelho, Eva Heller analisa 'Vermelho e preto: o perigo e o proibido'. O preto converte o afeto do vermelho em poder, coragem, transgressão e magnetismo instantâneo.",
+          balanceTip: "Uma borda de camiseta branca na gola ou barra suaviza a tensão para o visual parecer estiloso, não hostil.",
+          occasions: "Shows, pistas noturnas, looks de alto impacto para vídeo."
+        },
+        {
+          id: "10", title: "Ocre Solar & Azul Marinho", category: "CLASSICOS", mood: "Entendimento & Confiança", ratioLabel: "60 / 30 / 10",
+          ratio: [{ shade: "azul-marinho", pct: 60 }, { shade: "amarelo-ocre", pct: 30 }, { shade: "off-white", pct: 10 }],
+          bands: [
+            { part: "Boné Navy", shade: "azul-marinho", height: 26 },
+            { part: "Moletom / Camiseta", shade: "amarelo-ocre", height: 72 },
+            { part: "Calça Reta Navy", shade: "azul-marinho", height: 90 },
+            { part: "Tênis Off-White", shade: "off-white", height: 48 }
+          ],
+          chordTitle: "Otimismo Inteligente",
+          psychology: "O amarelo é a cor mais contraditória do livro (entendimento vs. inveja). Em tom ocre quente estabilizado por azul marinho, desperta apenas o polo luminoso: otimismo, clareza e confiança.",
+          balanceTip: "Evite amarelo ácido ou pálido; o ocre aquecido cria contraste complementar harmonioso com o azul escuro.",
+          occasions: "Estúdios, trabalho criativo, encontros diurnos e outono."
+        },
+        {
+          id: "11", title: "Amarelo Solar & Preto", category: "OUSADOS", mood: "Sinalização & Impacto", ratioLabel: "60 / 25 / 15",
+          ratio: [{ shade: "preto", pct: 60 }, { shade: "amarelo-solar", pct: 25 }, { shade: "branco", pct: 15 }],
+          bands: [
+            { part: "Touca Preta", shade: "preto", height: 26 },
+            { part: "Camiseta / Colete", shade: "amarelo-solar", height: 66 },
+            { part: "Camada Base", shade: "branco", height: 22 },
+            { part: "Calça Cargo Preta", shade: "preto", height: 84 },
+            { part: "Tênis Branco / Preto", shade: "branco", height: 38 }
+          ],
+          chordTitle: "Advertência & Egoísmo (Heller)",
+          psychology: "Preto + amarelo produz o maior contraste legível da natureza (sinalização de perigo). Heller relaciona a dupla ao egoísmo e ao alerta — no streetwear, isso vira declaração gráfica destemida.",
+          balanceTip: "Os 15% de branco são essenciais para aliviar a tensão psicológica e puxar o conjunto para o universo esportivo.",
+          occasions: "Festivais, skate, fotos de alto destaque e techwear."
+        },
+        {
+          id: "12", title: "Terracota, Jeans & Creme", category: "TERROSOS", mood: "Sociabilidade Orgânica", ratioLabel: "55 / 30 / 15",
+          ratio: [{ shade: "jeans-claro", pct: 55 }, { shade: "laranja-terra", pct: 30 }, { shade: "off-white", pct: 15 }],
+          bands: [
+            { part: "Boné Off-White", shade: "off-white", height: 26 },
+            { part: "Camiseta / Overshirt", shade: "laranja-terra", height: 72 },
+            { part: "Jeans Baggy Claro", shade: "jeans-claro", height: 92 },
+            { part: "Tênis Creme", shade: "off-white", height: 46 }
+          ],
+          chordTitle: "Calor Sociável",
+          psychology: "Heller chama o laranja de 'cor subestimada' da sociabilidade, do sabor e da diversão. Na variação terracota sobre azul jeans (seu oposto complementar), perde a estridência e irradia calor acolhedor.",
+          balanceTip: "Baixar a saturação de ambos (jeans lavado + laranja queimado) entrega equilíbrio editorial imediato.",
+          occasions: "Fim de tarde, encontros casuais, viagens e luz natural."
+        },
+        {
+          id: "13", title: "Laranja Vibrante & Grafite", category: "TECH", mood: "Modernidade Cinética", ratioLabel: "65 / 25 / 10",
+          ratio: [{ shade: "grafite", pct: 65 }, { shade: "laranja-vivo", pct: 25 }, { shade: "prata", pct: 10 }],
+          bands: [
+            { part: "Boné Grafite", shade: "grafite", height: 26 },
+            { part: "Corta-Vento / Hoodie", shade: "laranja-vivo", height: 66 },
+            { part: "Detalhes Refletivos", shade: "prata", height: 18 },
+            { part: "Calça Nylon Grafite", shade: "grafite", height: 88 },
+            { part: "Tênis Runner Prata", shade: "prata", height: 38 }
+          ],
+          chordTitle: "O Moderno & Dinâmico (Heller)",
+          psychology: "Apoia-se diretamente no acorde de 'O Moderno' de Heller (prata 18%, preto 15%, branco 14%, azul 12%, laranja 11%). Combina a velocidade do prata com a energia transformadora do laranja.",
+          balanceTip: "Restrinja o laranja vivo a uma única peça-herói para manter precisão técnica.",
+          occasions: "Corrida urbana, gorpcore, eventos criativos e streetwear esportivo."
+        },
+        {
+          id: "14", title: "Violeta Púrpura, Preto & Prata", category: "NOTURNO", mood: "Mistério & Singularidade", ratioLabel: "60 / 30 / 10",
+          ratio: [{ shade: "preto", pct: 60 }, { shade: "violeta", pct: 30 }, { shade: "prata", pct: 10 }],
+          bands: [
+            { part: "Touca / Boné Preto", shade: "preto", height: 26 },
+            { part: "Moletom Boxy Púrpura", shade: "violeta", height: 72 },
+            { part: "Corrente Prata", shade: "prata", height: 20 },
+            { part: "Calça Baggy Preta", shade: "preto", height: 82 },
+            { part: "Tênis Preto c/ Prata", shade: "preto", height: 36 }
+          ],
+          chordTitle: "Mistério & Introversão (Heller)",
+          psychology: "Heller nomeia literalmente 'Preto com violeta: misterioso e introvertido'. Como o violeta lidera o acorde de 'O Original' (23%), a paleta projeta singularidade enigmática e inconformismo.",
+          balanceTip: "Use tecidos estruturados (moletom pesado ou sarja) para sustentar a força intencional do violeta.",
+          occasions: "Noite, arte, música, design e estilo autoral."
+        },
+        {
+          id: "15", title: "Lavanda, Cinza Gelo & Branco", category: "FRESH", mood: "Originalidade Leve", ratioLabel: "55 / 30 / 15",
+          ratio: [{ shade: "cinza-claro", pct: 55 }, { shade: "lilas", pct: 30 }, { shade: "branco", pct: 15 }],
+          bands: [
+            { part: "Boné Branco", shade: "branco", height: 26 },
+            { part: "Camiseta Oversized", shade: "lilas", height: 72 },
+            { part: "Calça Wide Cinza Gelo", shade: "cinza-claro", height: 90 },
+            { part: "Tênis Branco Limpo", shade: "branco", height: 48 }
+          ],
+          chordTitle: "Inconformismo Suave",
+          psychology: "O lilás (violeta + branco) preserva a raridade criativa do violeta, mas troca o peso noturno pela leveza pura do branco. Com cinza claro, cria leitura limpa e inesperada.",
+          balanceTip: "Mantenha os tecidos lisos e sem excesso de estampas para que a harmonia pastel pareça arquitetônica.",
+          occasions: "Dias claros, estúdios, moda contemporânea e verão urbano."
+        },
+        {
+          id: "16", title: "Rosa Chá, Grafite & Branco", category: "CLASSICOS", mood: "Força do Meio-Termo", ratioLabel: "55 / 30 / 15",
+          ratio: [{ shade: "grafite", pct: 55 }, { shade: "rosa-cha", pct: 30 }, { shade: "branco", pct: 15 }],
+          bands: [
+            { part: "Boné Grafite", shade: "grafite", height: 26 },
+            { part: "Moletom / Tee Rosa Chá", shade: "rosa-cha", height: 72 },
+            { part: "Camiseta Base", shade: "branco", height: 18 },
+            { part: "Jeans Baggy Grafite", shade: "grafite", height: 84 },
+            { part: "Tênis Branco", shade: "branco", height: 36 }
+          ],
+          chordTitle: "Cortesia Urbana",
+          psychology: "Para Eva Heller, todos os sentimentos ligados ao rosa (exceto o rosa-choque) são positivos: charme, cortesia e força não-bruta. Contra o grafite pesado, quebra rigidez com maturidade.",
+          balanceTip: "O tom rosa chá (dessaturado) evita qualquer apelo infantil e evidencia segurança estética.",
+          occasions: "Encontros, streetwear contemporâneo e dias amenos."
+        },
+        {
+          id: "17", title: "Rosa Claro, Jeans & Creme", category: "FRESH", mood: "Ternura & Simpatia", ratioLabel: "55 / 30 / 15",
+          ratio: [{ shade: "jeans-claro", pct: 55 }, { shade: "rosa-claro", pct: 30 }, { shade: "off-white", pct: 15 }],
+          bands: [
+            { part: "Boné Off-White", shade: "off-white", height: 26 },
+            { part: "Camiseta / Camisa Aberta", shade: "rosa-claro", height: 70 },
+            { part: "Jeans Lavagem Clara", shade: "jeans-claro", height: 92 },
+            { part: "Tênis Creme", shade: "off-white", height: 48 }
+          ],
+          chordTitle: "Ternura & Leveza",
+          psychology: "Rosa, branco e azul compõem o acorde da ternura e da delicadeza. Historicamente ligados em papéis de gênero que se inverteram no século XX (como Heller relata), formam uma paleta solar e muito amigável.",
+          balanceTip: "Modelagens quadradas/boxy equilibram a suavidade das cores com atitude urbana.",
+          occasions: "Primavera, verão, passeios diurnos e fotografia externa."
+        },
+        {
+          id: "18", title: "Preto, Off-White & Ouro", category: "SOCIAL", mood: "Prestígio Silencioso", ratioLabel: "65 / 25 / 10",
+          ratio: [{ shade: "preto", pct: 65 }, { shade: "off-white", pct: 25 }, { shade: "ouro", pct: 10 }],
+          bands: [
+            { part: "Jaqueta / Blazer Preto", shade: "preto", height: 52 },
+            { part: "Camiseta Off-White", shade: "off-white", height: 46 },
+            { part: "Corrente / Relógio Ouro", shade: "ouro", height: 20 },
+            { part: "Calça Reta Preta", shade: "preto", height: 82 },
+            { part: "Calçado Preto", shade: "preto", height: 36 }
+          ],
+          chordTitle: "Elegância & Durabilidade",
+          psychology: "O ouro representa durabilidade, solenidade e valor ideal, mas em excesso vira ostentação. Dosado em 10% sobre preto e creme, ativa o prestígio contido do acorde da elegância.",
+          balanceTip: "Use off-white em vez de branco gelado junto ao dourado: o leve subtom quente une o conjunto.",
+          occasions: "Jantares, eventos noturnos, datas especiais e smart-street."
+        },
+        {
+          id: "19", title: "Azul Royal, Branco & Prata", category: "TECH", mood: "Clareza & Precisão", ratioLabel: "55 / 35 / 10",
+          ratio: [{ shade: "azul-royal", pct: 55 }, { shade: "branco", pct: 35 }, { shade: "prata", pct: 10 }],
+          bands: [
+            { part: "Boné Azul Royal", shade: "azul-royal", height: 26 },
+            { part: "Camiseta Branca Pesada", shade: "branco", height: 68 },
+            { part: "Acessório Prata", shade: "prata", height: 18 },
+            { part: "Calça / Bermuda Royal", shade: "azul-royal", height: 84 },
+            { part: "Tênis Branco / Prata", shade: "branco", height: 40 }
+          ],
+          chordTitle: "Inteligência & Ciência (Heller)",
+          psychology: "Exatamente o trio citado por Eva Heller para inteligência, exatidão e clareza mental (azul, branco e prata). Comunica foco, higiene visual, modernidade e frescor esportivo.",
+          balanceTip: "Excelente sob calor intenso: reduz a percepção de peso térmico e passa sensação imediata de organização.",
+          occasions: "Verão, esporte casual, apresentações e dia a dia dinâmico."
+        },
+        {
+          id: "20", title: "Verde Esmeralda, Creme & Ouro", category: "SOCIAL", mood: "Prosperidade Clássica", ratioLabel: "55 / 35 / 10",
+          ratio: [{ shade: "verde-esmeralda", pct: 55 }, { shade: "off-white", pct: 35 }, { shade: "ouro", pct: 10 }],
+          bands: [
+            { part: "Boné Verde Escuro", shade: "verde-esmeralda", height: 26 },
+            { part: "Moletom / Tricô Esmeralda", shade: "verde-esmeralda", height: 72 },
+            { part: "Relógio / Anel Ouro", shade: "ouro", height: 20 },
+            { part: "Calça Sarja Off-White", shade: "off-white", height: 82 },
+            { part: "Tênis Creme / Verde", shade: "off-white", height: 36 }
+          ],
+          chordTitle: "Burguesia & Valor Permanente",
+          psychology: "Heller recorda que o verde é historicamente a cor da burguesia e da riqueza crescente, enquanto o ouro encarna durabilidade. Com off-white, constrói uma estética old-money atualizada.",
+          balanceTip: "Deixe o dourado apenas nos metais discretos para preservar a sobriedade do verde profundo.",
+          occasions: "Almoços, eventos sociais diurnos, estilo preppy e meia-estação."
+        },
+        {
+          id: "21", title: "Cromo Urbano (Cinzas & Prata)", category: "MONOCROMATICO", mood: "Cinzento Enobrecido", ratioLabel: "50 / 35 / 15",
+          ratio: [{ shade: "grafite", pct: 50 }, { shade: "cinza-mescla", pct: 35 }, { shade: "prata", pct: 15 }],
+          bands: [
+            { part: "Óculos / Detalhe Prata", shade: "prata", height: 24 },
+            { part: "Moletom Cinza Mescla", shade: "cinza-mescla", height: 72 },
+            { part: "Calça Baggy Grafite", shade: "grafite", height: 90 },
+            { part: "Tênis Runner Prata/Cinza", shade: "prata", height: 50 }
+          ],
+          chordTitle: "O Cinzento Enobrecido (Heller)",
+          psychology: "Sozinho, o cinza evoca tédio e indecisão (14% rejeição). Eva Heller define o prata como 'o cinzento enobrecido' e a cor mais veloz: ao somar prata metálico a dois cinzas texturizados, nasce precisão futurista.",
+          balanceTip: "Contrastar mescla claro em cima com grafite estonado embaixo evita o bloco apagado.",
+          occasions: "Cidade, tecnologia, streetwear minimalista e dias chuvosos."
+        },
+        {
+          id: "22", title: "Off-White Total & Areia", category: "MONOCROMATICO", mood: "Silêncio Acolhedor", ratioLabel: "65 / 25 / 10",
+          ratio: [{ shade: "off-white", pct: 65 }, { shade: "bege-areia", pct: 25 }, { shade: "marrom-cafe", pct: 10 }],
+          bands: [
+            { part: "Boné Bege Areia", shade: "bege-areia", height: 26 },
+            { part: "Camiseta / Jaqueta Creme", shade: "off-white", height: 74 },
+            { part: "Calça Sarja Off-White", shade: "off-white", height: 92 },
+            { part: "Tênis Areia / Solado Marrom", shade: "marrom-cafe", height: 44 }
+          ],
+          chordTitle: "Pureza Acolhedora",
+          psychology: "Heller destaca que o branco puro é silencioso e pode parecer estéril demais; os tons creme preservam a leveza do branco com calor humano. O toque marrom nos pés ancora a silhueta na terra.",
+          balanceTip: "Em monocromáticos claros, varie gramaturas (malha pesada + sarja crua) para criar profundidade.",
+          occasions: "Eventos diurnos, verão sofisticado e quiet luxury."
+        },
+        {
+          id: "23", title: "Bordô, Carmim & Rosa Chá", category: "OUSADOS", mood: "Afeto & Proximidade", ratioLabel: "55 / 30 / 15",
+          ratio: [{ shade: "bordo", pct: 55 }, { shade: "rosa-cha", pct: 30 }, { shade: "off-white", pct: 15 }],
+          bands: [
+            { part: "Boné Bordô", shade: "bordo", height: 26 },
+            { part: "Camiseta Rosa Chá", shade: "rosa-cha", height: 68 },
+            { part: "Sobreposição / Detalhe", shade: "vermelho", height: 20 },
+            { part: "Calça Reta Bordô", shade: "bordo", height: 82 },
+            { part: "Tênis Off-White", shade: "off-white", height: 40 }
+          ],
+          chordTitle: "Amor & Sensibilidade (Heller)",
+          psychology: "Vermelho, rosa e branco formam o acorde dominante do amor e da proximidade. Ao substituir tons estridentes por bordô e rosa chá, o look ganha leitura editorial quente e envolvente.",
+          balanceTip: "O calçado off-white é essencial para iluminar a família dos vermelhos sem introduzir a dureza do preto.",
+          occasions: "Encontros, eventos culturais, moda autoral e dias frescos."
+        },
+        {
+          id: "24", title: "Outono Clássico (Marrom, Oliva & Terracota)", category: "TERROSOS", mood: "Raiz & Aconchego", ratioLabel: "50 / 35 / 15",
+          ratio: [{ shade: "marrom-choco", pct: 50 }, { shade: "verde-oliva", pct: 35 }, { shade: "laranja-terra", pct: 15 }],
+          bands: [
+            { part: "Touca Terracota", shade: "laranja-terra", height: 28 },
+            { part: "Jaqueta / Overshirt Oliva", shade: "verde-oliva", height: 72 },
+            { part: "Camiseta Creme Interna", shade: "off-white", height: 18 },
+            { part: "Calça Sarja Chocolate", shade: "marrom-choco", height: 84 },
+            { part: "Bota / Tênis Marrom", shade: "marrom-cafe", height: 34 }
+          ],
+          chordTitle: "Aconchego & Tipo Outono (Heller)",
+          psychology: "Reproduz o acorde completo do aconchego e do 'tipo Outono' de Eva Heller (marrom, verde e laranja). Resgata o lado mais positivo do marrom — abrigo, maturidade e estabilidade.",
+          balanceTip: "Um filete de off-white na gola ilumina o rosto e impede que os três tons terrosos fechem a expressão.",
+          occasions: "Outono/inverno, cafés, serra, workwear e estilo vintage."
+        },
+        {
+          id: "25", title: "Caramelo, Azul Marinho & Creme", category: "SOCIAL", mood: "Nobreza Acessível", ratioLabel: "55 / 30 / 15",
+          ratio: [{ shade: "azul-marinho", pct: 55 }, { shade: "caramelo", pct: 30 }, { shade: "off-white", pct: 15 }],
+          bands: [
+            { part: "Jaqueta / Casaco Caramelo", shade: "caramelo", height: 54 },
+            { part: "Camiseta Off-White", shade: "off-white", height: 42 },
+            { part: "Cinto / Detalhe Ouro", shade: "ouro", height: 16 },
+            { part: "Calça Reta Azul Marinho", shade: "azul-marinho", height: 88 },
+            { part: "Tênis / Mocassim Creme", shade: "off-white", height: 36 }
+          ],
+          chordTitle: "Confiança & Calor Terroso",
+          psychology: "Une a confiabilidade universal do azul (45%) com o caramelo (marrom aquecido próximo ao laranja/ouro), eliminando qualquer distância fria do azul marinho.",
+          balanceTip: "Combinação imbatível para parecer bem-vestido sem formalidade rígida — o caramelo substitui o preto com mais calor.",
+          occasions: "Trabalho, apresentações, jantares e encontros."
+        },
+        {
+          id: "26", title: "Azul Petróleo, Preto & Prata", category: "TECH", mood: "Profundidade Técnica", ratioLabel: "55 / 35 / 10",
+          ratio: [{ shade: "preto", pct: 55 }, { shade: "azul-petroleo", pct: 35 }, { shade: "prata", pct: 10 }],
+          bands: [
+            { part: "Boné Nylon Preto", shade: "preto", height: 26 },
+            { part: "Jaqueta Shell Petróleo", shade: "azul-petroleo", height: 74 },
+            { part: "Zíperes / Corrente", shade: "prata", height: 18 },
+            { part: "Calça Técnica Preta", shade: "preto", height: 84 },
+            { part: "Tênis Preto / Prata", shade: "preto", height: 34 }
+          ],
+          chordTitle: "Frieza Precisa & Tecnologia",
+          psychology: "O azul petróleo fica na fronteira exata entre o azul (ciência/profundidade) e o verde (equilíbrio). Junto do preto e do prata veloz, evoca precisão técnica e autonomia.",
+          balanceTip: "Ideal para tecidos sintéticos foscos (nylon, ripstop, tactel), que reforçam a leitura moderna do prata.",
+          occasions: "Dias chuvosos, techwear, cidade à noite e trabalho criativo."
+        },
+        {
+          id: "27", title: "Verde Sálvia, Branco & Jeans Claro", category: "FRESH", mood: "Simpatia & Esperança", ratioLabel: "50 / 30 / 20",
+          ratio: [{ shade: "jeans-claro", pct: 50 }, { shade: "verde-salvia", pct: 30 }, { shade: "branco", pct: 20 }],
+          bands: [
+            { part: "Boné Branco", shade: "branco", height: 26 },
+            { part: "Camiseta Boxy Sálvia", shade: "verde-salvia", height: 72 },
+            { part: "Jeans Wide Claro", shade: "jeans-claro", height: 90 },
+            { part: "Tênis Branco Limpo", shade: "branco", height: 48 }
+          ],
+          chordTitle: "Simpatia & Frescor Natural (Heller)",
+          psychology: "Apoia-se nos dois líderes absolutos do acorde da Simpatia de Eva Heller (azul 25% + verde 18%), somados à leveza do branco. Comunica paz, abertura e frescor imediato.",
+          balanceTip: "O verde sálvia dessaturado harmoniza perfeitamente com jeans claro lavado sem criar ruído visual.",
+          occasions: "Verão, parques, encontros diurnos e viagens."
+        },
+        {
+          id: "28", title: "Preto Estonado, Violeta & Laranja", category: "OUSADOS", mood: "O Original Absoluto", ratioLabel: "60 / 25 / 15",
+          ratio: [{ shade: "preto-lavado", pct: 60 }, { shade: "violeta", pct: 25 }, { shade: "laranja-terra", pct: 15 }],
+          bands: [
+            { part: "Touca Terracota", shade: "laranja-terra", height: 28 },
+            { part: "Hoodie / Tee Violeta", shade: "violeta", height: 72 },
+            { part: "Corrente Prata", shade: "prata", height: 18 },
+            { part: "Jeans Baggy Preto Lavado", shade: "preto-lavado", height: 84 },
+            { part: "Tênis Preto / Detalhe", shade: "preto", height: 34 }
+          ],
+          chordTitle: "Acorde de O Original (Heller)",
+          psychology: "Constrói exatamente o topo do acorde de 'O Original' medido por Eva Heller: violeta (23%) + laranja (19%) + prata (12%), ancorados em preto estonado para usabilidade real.",
+          balanceTip: "Usar o laranja em versão terracota e em menor área (15%) impede que o choque com o violeta fique caricato.",
+          occasions: "Eventos criativos, moda autoral, festivais e conteúdo de destaque."
+        },
+        {
+          id: "29", title: "Azul Marinho, Branco & Ouro", category: "SOCIAL", mood: "Fidelidade & Prestígio", ratioLabel: "60 / 30 / 10",
+          ratio: [{ shade: "azul-marinho", pct: 60 }, { shade: "branco", pct: 30 }, { shade: "ouro", pct: 10 }],
+          bands: [
+            { part: "Boné / Óculos Navy", shade: "azul-marinho", height: 26 },
+            { part: "Polo / Camiseta Branca", shade: "branco", height: 70 },
+            { part: "Relógio / Fivela Ouro", shade: "ouro", height: 18 },
+            { part: "Calça Alfaiataria Navy", shade: "azul-marinho", height: 86 },
+            { part: "Tênis Branco Limpo", shade: "branco", height: 36 }
+          ],
+          chordTitle: "Honra & Durabilidade",
+          psychology: "Na pesquisa de Heller, azul simboliza fidelidade, honra e confiança; branco traz honestidade e exatidão; ouro coroa o conjunto com durabilidade e prestígio clássico.",
+          balanceTip: "Visual de risco mínimo para situações em que credibilidade e boa primeira impressão importam.",
+          occasions: "Reuniões, almoços sociais, viagens e eventos formais-casuais."
+        },
+        {
+          id: "30", title: "Bordô, Preto & Ouro", category: "NOTURNO", mood: "Luxo Imperial", ratioLabel: "60 / 30 / 10",
+          ratio: [{ shade: "preto", pct: 60 }, { shade: "bordo", pct: 30 }, { shade: "ouro", pct: 10 }],
+          bands: [
+            { part: "Jaqueta / Sobretudo Preto", shade: "preto", height: 48 },
+            { part: "Malha / Camisa Bordô", shade: "bordo", height: 52 },
+            { part: "Corrente / Anel Ouro", shade: "ouro", height: 18 },
+            { part: "Calça Preta Reta", shade: "preto", height: 82 },
+            { part: "Bota / Sapato Preto", shade: "preto", height: 36 }
+          ],
+          chordTitle: "Realeza & Solenidade (Heller)",
+          psychology: "Vermelho (cor histórica dos reis e do luxo), preto (poder) e ouro (riqueza) formam a tríade clássica da solenidade no livro. O bordô moderniza a pompa sem exagero teatral.",
+          balanceTip: "Mantenha o preto impecável (sem pelos nem desbotamento) para honrar o rigor elegante da tríade.",
+          occasions: "Jantares noturnos, festas, eventos de inverno e ocasiões marcantes."
+        },
+        {
+          id: "31", title: "Amarelo Ocre, Marrom & Off-White", category: "TERROSOS", mood: "Calor Maduro", ratioLabel: "50 / 30 / 20",
+          ratio: [{ shade: "marrom-cafe", pct: 50 }, { shade: "amarelo-ocre", pct: 30 }, { shade: "off-white", pct: 20 }],
+          bands: [
+            { part: "Boné Marrom Café", shade: "marrom-cafe", height: 26 },
+            { part: "Overshirt / Hoodie Ocre", shade: "amarelo-ocre", height: 70 },
+            { part: "Camiseta Off-White", shade: "off-white", height: 22 },
+            { part: "Calça Sarja Marrom", shade: "marrom-cafe", height: 82 },
+            { part: "Tênis Off-White", shade: "off-white", height: 36 }
+          ],
+          chordTitle: "Maturidade & Calor Solar",
+          psychology: "Heller aponta o amarelo-ouro como cor da maturidade e do otimismo, e o marrom como aconchego estável. Juntos com off-white, criam calor envolvente sem agressividade.",
+          balanceTip: "A camiseta off-white visível na gola separa o ocre do marrom e ilumina o conjunto inteiro.",
+          occasions: "Outono, cafés, encontros à tarde e estética vintage urbana."
+        },
+        {
+          id: "32", title: "Monocromático Azul (Marinho ao Jeans)", category: "MONOCROMATICO", mood: "Harmonia Profunda", ratioLabel: "55 / 35 / 10",
+          ratio: [{ shade: "azul-marinho", pct: 55 }, { shade: "jeans-claro", pct: 35 }, { shade: "branco", pct: 10 }],
+          bands: [
+            { part: "Boné Azul Marinho", shade: "azul-marinho", height: 26 },
+            { part: "Jaqueta / Moletom Navy", shade: "azul-marinho", height: 70 },
+            { part: "Camiseta Base Branca", shade: "branco", height: 18 },
+            { part: "Jeans Baggy Claro", shade: "jeans-claro", height: 86 },
+            { part: "Tênis Branco / Navy", shade: "branco", height: 36 }
+          ],
+          chordTitle: "Eternidade & Harmonia",
+          psychology: "Explora a cor preferida mundialmente em gradiente de luminosidade. Mantém todos os atributos positivos do azul (calma, harmonia, simpatia) enquanto a diferença de valor evita monotonia.",
+          balanceTip: "Deixe o tom mais escuro em cima e o jeans claro embaixo (ou inverta com branco no meio) para desenhar a proporção.",
+          occasions: "Qualquer ambiente diurno, trabalho casual e viagens."
+        },
+        {
+          id: "33", title: "Monocromático Verde (Floresta & Sálvia)", category: "MONOCROMATICO", mood: "Equilíbrio Botânico", ratioLabel: "55 / 35 / 10",
+          ratio: [{ shade: "verde-floresta", pct: 55 }, { shade: "verde-salvia", pct: 35 }, { shade: "off-white", pct: 10 }],
+          bands: [
+            { part: "Boné Verde Floresta", shade: "verde-floresta", height: 26 },
+            { part: "Camiseta Oversized Sálvia", shade: "verde-salvia", height: 70 },
+            { part: "Calça Cargo Floresta", shade: "verde-floresta", height: 90 },
+            { part: "Tênis Off-White", shade: "off-white", height: 50 }
+          ],
+          chordTitle: "Natureza & Estabilidade",
+          psychology: "Combina duas intensidades de verde sem recorrer ao verde ácido. Transmite serenidade orgânica, saúde e segurança — um descanso visual no meio do concreto urbano.",
+          balanceTip: "O off-white no tênis age como luz natural para impedir que a silhueta fique pesada.",
+          occasions: "Passeios diurnos, dias amenos, arquitetura e streetwear clean."
+        },
+        {
+          id: "34", title: "Preto, Cinza Mescla & Vermelho", category: "TECH", mood: "Energia Controlada", ratioLabel: "50 / 35 / 15",
+          ratio: [{ shade: "preto", pct: 50 }, { shade: "cinza-mescla", pct: 35 }, { shade: "vermelho", pct: 15 }],
+          bands: [
+            { part: "Boné Vermelho Carmim", shade: "vermelho", height: 28 },
+            { part: "Moletom Cinza Mescla", shade: "cinza-mescla", height: 72 },
+            { part: "Calça Nylon / Cargo Preta", shade: "preto", height: 90 },
+            { part: "Tênis Preto c/ Vermelho", shade: "preto", height: 46 }
+          ],
+          chordTitle: "Força com Neutralidade",
+          psychology: "Usa a neutralidade discreta do cinza mescla no centro para mediar a tensão explosiva entre preto e vermelho. O vermelho em 15% (boné + detalhe do tênis) entrega energia sem dominar.",
+          balanceTip: "Excelente porta de entrada para usar vermelho vivo sem sair da zona de conforto.",
+          occasions: "Esporte urbano, faculdade, dia a dia e gravações."
+        },
+        {
+          id: "35", title: "Bege Areia, Rosa Chá & Off-White", category: "FRESH", mood: "Suavidade Editorial", ratioLabel: "55 / 30 / 15",
+          ratio: [{ shade: "bege-areia", pct: 55 }, { shade: "rosa-cha", pct: 30 }, { shade: "off-white", pct: 15 }],
+          bands: [
+            { part: "Boné Off-White", shade: "off-white", height: 26 },
+            { part: "Camiseta Boxy Rosa Chá", shade: "rosa-cha", height: 70 },
+            { part: "Calça Sarja Bege Areia", shade: "bege-areia", height: 92 },
+            { part: "Tênis Off-White", shade: "off-white", height: 48 }
+          ],
+          chordTitle: "Charme & Aconchego Claro",
+          psychology: "Conecta a ternura e cortesia do rosa com o aconchego luminoso do bege areia e do creme. Paleta suave de baixíssima agressividade visual e altíssimo apelo fotográfico.",
+          balanceTip: "Use tecidos estruturados (sarja encorpada e algodão grosso) para garantir presença no caimento.",
+          occasions: "Verão, encontros, ensaios fotográficos e eventos diurnos."
+        },
+        {
+          id: "36", title: "Preto Lavado, Amarelo Ocre & Prata", category: "NOTURNO", mood: "Contraste Criativo", ratioLabel: "65 / 25 / 10",
+          ratio: [{ shade: "preto-lavado", pct: 65 }, { shade: "amarelo-ocre", pct: 25 }, { shade: "prata", pct: 10 }],
+          bands: [
+            { part: "Touca Preto Lavado", shade: "preto-lavado", height: 26 },
+            { part: "Camiseta / Tricô Ocre", shade: "amarelo-ocre", height: 70 },
+            { part: "Corrente Prata", shade: "prata", height: 18 },
+            { part: "Jeans Baggy Preto Lavado", shade: "preto-lavado", height: 86 },
+            { part: "Tênis Preto / Prata", shade: "preto", height: 36 }
+          ],
+          chordTitle: "Iluminação Noturna",
+          psychology: "Reinterpreta o alerta de 'Preto com amarelo' (egoísmo/perigo em Heller) em chave madura: o preto estonado suaviza a dureza e o ocre substitui o amarelo ácido por calor criativo.",
+          balanceTip: "O prata no pescoço acrescenta o brilho moderno que conecta o ocre quente ao jeans lavado.",
+          occasions: "Noite urbana, shows, estúdios e streetwear autoral."
+        }
+      ];
+
+      /* =====================================================================
+         4. ACORDES CROMÁTICOS & CORES CONTRÁRIAS (ABA 3)
+      ===================================================================== */
+      var HELLER_CHORDS = [
+        {
+          title: "A Simpatia",
+          badge: "AZUL 25% · VERDE 18% · VERMELHO 13% · AMARELO 12%",
+          desc: "Acorde aberto, acessível e equilibrado. No vestuário, raramente usamos as quatro juntas em saturação alta — escolhemos 2 principais (ex.: azul + verde sálvia) com branco para transmitir receptividade imediata.",
+          colors: ["#1E4B8F", "#2B5B3F", "#9E1B24", "#D6A72C"],
+          labCfg: { head: "branco", top: "verde-salvia", acc: "branco", bot: "jeans-claro", shoe: "branco" }
+        },
+        {
+          title: "A Elegância",
+          badge: "PRETO · PRATA · BRANCO · OURO",
+          desc: "O acorde de maior prestígio estético na obra de Heller. Renuncia ao excesso de cor para evidenciar corte, caimento e contraste limpo. Prata entrega modernidade; ouro entrega solenidade clássica.",
+          colors: ["#141416", "#BFC5CC", "#F7F7F5", "#C59B38"],
+          labCfg: { head: "preto", top: "branco", acc: "prata", bot: "preto", shoe: "preto" }
+        },
+        {
+          title: "O Moderno",
+          badge: "PRATA 18% · PRETO 15% · BRANCO 14% · AZUL 12% · LARANJA 11%",
+          desc: "Liderado pelo prata ('a cor mais veloz'), une clareza técnica, tecnologia e um ponto energético de laranja ou azul. Base direta para techwear, streetwear esportivo e design contemporâneo.",
+          colors: ["#BFC5CC", "#141416", "#F7F7F5", "#2155A4", "#E2661D"],
+          labCfg: { head: "grafite", top: "laranja-vivo", acc: "prata", bot: "preto", shoe: "prata" }
+        },
+        {
+          title: "O Original",
+          badge: "VIOLETA 23% · LARANJA 19% · PRATA 12% · OURO 10% · ROSA 9%",
+          desc: "Reúne justamente as cores menos óbvias no cotidiano. Ideal para moda autoral e para quem quer se destacar sem cair no básico P&B — ancorando com preto estonado ou cinza para equilibrar.",
+          colors: ["#4C2C69", "#C95B24", "#BFC5CC", "#C59B38", "#CFA0A8"],
+          labCfg: { head: "laranja-terra", top: "violeta", acc: "prata", bot: "preto-lavado", shoe: "preto" }
+        },
+        {
+          title: "O Perigo & O Proibido",
+          badge: "VERMELHO · PRETO",
+          desc: "Demonstra a lei central de Heller: o preto inverte o sentido positivo de uma cor cromática. O vermelho do amor vira transgressão, poder e alerta — magnético em shows e visuais noturnos.",
+          colors: ["#9E1B24", "#141416"],
+          labCfg: { head: "preto", top: "vermelho", acc: "branco", bot: "preto", shoe: "preto" }
+        },
+        {
+          title: "Mistério & Introversão",
+          badge: "PRETO · VIOLETA · PRATA",
+          desc: "Citado explicitamente no capítulo do Preto e do Violeta. Evoca profundidade, magia, autonomia e singularidade reservada.",
+          colors: ["#141416", "#4C2C69", "#BFC5CC"],
+          labCfg: { head: "preto", top: "violeta", acc: "prata", bot: "preto", shoe: "preto" }
+        },
+        {
+          title: "Aconchego & Outono",
+          badge: "MARROM · VERDE · LARANJA · AMARELO",
+          desc: "O acorde que redime o marrom (20% de rejeição isolado): junto de verde oliva, terracota e creme, ativa abrigo, madeira, café, natureza madura e estabilidade.",
+          colors: ["#5A3D2B", "#55613C", "#BA5228", "#C6952B"],
+          labCfg: { head: "laranja-terra", top: "verde-oliva", acc: "off-white", bot: "marrom-choco", shoe: "marrom-cafe" }
+        },
+        {
+          title: "Inteligência & Ciência",
+          badge: "AZUL · BRANCO · PRATA",
+          desc: "Associação máxima com clareza mental, exatidão, foco e confiabilidade. Paleta fria de aceitação quase universal.",
+          colors: ["#1E4B8F", "#F7F7F5", "#BFC5CC"],
+          labCfg: { head: "azul-marinho", top: "branco", acc: "prata", bot: "azul-royal", shoe: "branco" }
+        },
+        {
+          title: "Amor, Ternura & Proximidade",
+          badge: "VERMELHO · ROSA · BRANCO",
+          desc: "Tríade afetiva central do livro. Em versões dessaturadas (bordô + rosa chá + off-white), traduz calor humano e charme sem exagero.",
+          colors: ["#5B1E28", "#C996A0", "#ECE7DC"],
+          labCfg: { head: "bordo", top: "rosa-cha", acc: "off-white", bot: "bordo", shoe: "off-white" }
+        },
+        {
+          title: "Luxo & Solenidade",
+          badge: "OURO · PRETO · VERMELHO · VIOLETA",
+          desc: "Herança histórica da púrpura imperial e dos metais nobres. Na roupa atual, funciona melhor escolhendo apenas 1 cor profunda (bordô ou violeta) com preto e 10% de ouro.",
+          colors: ["#C59B38", "#141416", "#5B1E28", "#4B296B"],
+          labCfg: { head: "preto", top: "bordo", acc: "ouro", bot: "preto", shoe: "preto" }
+        }
+      ];
+
+      var OPPOSITES_DATA = [
+        {
+          pair: "Azul × Vermelho",
+          tension: "Frieza, razão, passividade e distância contra calor, paixão, atividade e proximidade.",
+          fashion: "Evite 50%/50% em tons puros (efeito uniforme). Use 60% azul escuro ou jeans, 25–30% bordô e 10% branco para mediar."
+        },
+        {
+          pair: "Preto × Branco",
+          tension: "Peso, final, negação e mistério contra leveza, começo, inocência e clareza total.",
+          fashion: "É o contraste mais fácil de usar, mas expõe qualquer defeito de tecido ou caimento. Adicione 10% de prata ou ouro para finalizar."
+        },
+        {
+          pair: "Verde × Violeta",
+          tension: "O máximo da naturalidade orgânica contra a cor mais artificial e rara na natureza.",
+          fashion: "Funciona apenas em versões muito dessaturadas (verde oliva + lilás suave) ou com bastante preto/branco separando as duas."
+        },
+        {
+          pair: "Amarelo × Violeta",
+          tension: "Clareza solar e extroversão contra introspecção, sombra e mistério (complementares).",
+          fashion: "Use um deles apenas em 10% (detalhe) sobre base neutra, ou escolha versões queimadas (ocre + púrpura escuro)."
+        },
+        {
+          pair: "Azul × Laranja",
+          tension: "Calma fria e reserva contra extroversão quente e sociabilidade espontânea (complementares).",
+          fashion: "Uma das melhores duplas do guarda-roupa quando dessaturadas: jeans claro ou azul marinho (60%) + laranja terracota (30%) + creme (10%)."
+        },
+        {
+          pair: "Marrom × Rosa",
+          tension: "Rusticidade pesada e terrosa contra delicadeza, suavidade e cortesia.",
+          fashion: "Surpreendentemente elegante quando o marrom é café escuro e o rosa é rosa chá, unidos por off-white."
+        },
+        {
+          pair: "Ouro × Prata",
+          tension: "Pompa tradicional, calor e solenidade contra velocidade moderna, frieza e tecnologia.",
+          fashion: "Escolha apenas um metal dominante (5–10%) por conjunto para manter coerência térmica (ouro com tons quentes, prata com frios/escuros)."
+        }
+      ];
+
+      var CATEGORIES = [
+        { id: "ALL", label: "TODOS (36)" },
+        { id: "CLASSICOS", label: "CLÁSSICOS" },
+        { id: "NOTURNO", label: "NOTURNO" },
+        { id: "TERROSOS", label: "TERROSOS" },
+        { id: "FRESH", label: "FRESH & VERÃO" },
+        { id: "OUSADOS", label: "OUSADOS" },
+        { id: "TECH", label: "TECH & SPORT" },
+        { id: "SOCIAL", label: "SOCIAL / SMART" },
+        { id: "MONOCROMATICO", label: "MONOCROMÁTICOS" }
+      ];
+
+      var LAB_SLOTS = [
+        { key: "head", label: "01. TOPO (Boné / Touca / Óculos)", height: 28, weight: 10 },
+        { key: "top",  label: "02. SUPERIOR (Camiseta / Moletom / Jaqueta)", height: 74, weight: 32 },
+        { key: "acc",  label: "03. ACESSÓRIO / CAMADA (Corrente / Bag / Base)", height: 20, weight: 8 },
+        { key: "bot",  label: "04. INFERIOR (Calça / Bermuda / Cargo)", height: 90, weight: 38 },
+        { key: "shoe", label: "05. BASE (Meia + Calçado)", height: 40, weight: 12 }
+      ];
+
+      var LAB_PRESETS = [
+        { name: "Elegância",       cfg: { head: "preto", top: "branco", acc: "prata", bot: "preto", shoe: "preto" } },
+        { name: "Trabalho/Razão",  cfg: { head: "azul-marinho", top: "off-white", acc: "prata", bot: "azul-marinho", shoe: "off-white" } },
+        { name: "1º Encontro",     cfg: { head: "marrom-cafe", top: "off-white", acc: "prata", bot: "marrom-cafe", shoe: "off-white" } },
+        { name: "Noite/Impacto",   cfg: { head: "preto", top: "bordo", acc: "prata", bot: "grafite", shoe: "off-white" } },
+        { name: "O Original",      cfg: { head: "laranja-terra", top: "violeta", acc: "prata", bot: "preto-lavado", shoe: "preto" } },
+        { name: "O Moderno",       cfg: { head: "grafite", top: "laranja-vivo", acc: "prata", bot: "preto", shoe: "prata" } },
+        { name: "Verão Simpático", cfg: { head: "branco", top: "verde-salvia", acc: "branco", bot: "jeans-claro", shoe: "branco" } },
+        { name: "Luxo Contido",    cfg: { head: "preto", top: "off-white", acc: "ouro", bot: "preto", shoe: "preto" } }
+      ];
+
+      /* =====================================================================
+         5. ESTADO & REFERÊNCIAS DOM
+      ===================================================================== */
+      var state = {
+        activeTab: "outfits",
+        category: "ALL",
+        hellerColor: "ALL",
+        search: "",
+        viewMode: "grid",
+        singleIndex: 0,
+        lab: {
+          head: "preto",
+          top: "verde-oliva",
+          acc: "prata",
+          bot: "preto",
+          shoe: "off-white"
+        }
+      };
+
+      var STORAGE_KEY = "achadostrackkrr_heller_v2_saved";
+
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var catFiltersEl = document.getElementById("category-filters");
+      var colorFiltersEl = document.getElementById("color-filters");
+      var searchInput = document.getElementById("search-input");
+      var btnViewGrid = document.getElementById("btn-view-grid");
+      var btnViewSingle = document.getElementById("btn-view-single");
+      var resultsCountEl = document.getElementById("results-count");
+      var outfitsGridEl = document.getElementById("outfits-grid");
+      var singleNavEl = document.getElementById("single-nav");
+      var singleCounterEl = document.getElementById("single-counter");
+      var btnPrev = document.getElementById("btn-prev");
+      var btnNext = document.getElementById("btn-next");
+      var atlasGridEl = document.getElementById("atlas-grid");
+      var chordsGridEl = document.getElementById("chords-grid");
+      var oppositesTbodyEl = document.getElementById("opposites-tbody");
+
+      var labPresetsEl = document.getElementById("lab-presets");
+      var labSlotsEl = document.getElementById("lab-slots");
+      var labRatioBarEl = document.getElementById("lab-ratio-bar");
+      var labStageEl = document.getElementById("lab-stage");
+      var labAnalysisEl = document.getElementById("lab-analysis");
+      var savedGridEl = document.getElementById("saved-grid");
+
+      var drawerBackdrop = document.getElementById("drawer-backdrop");
+      var drawerChip = document.getElementById("drawer-chip");
+      var drawerTitle = document.getElementById("drawer-title");
+      var drawerSub = document.getElementById("drawer-sub");
+      var drawerBody = document.getElementById("drawer-body");
+      var btnCloseDrawer = document.getElementById("btn-close-drawer");
+      var toastEl = document.getElementById("toast");
+
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 1800);
+      }
+
+      function clearEl(el) {
+        while (el.firstChild) el.removeChild(el.firstChild);
+      }
+
+      function getOutfitHellerIds(outfit) {
+        var map = {};
+        for (var i = 0; i < outfit.bands.length; i++) {
+          var sh = SHADES[outfit.bands[i].shade];
+          if (sh) map[sh.hellerId] = true;
+        }
+        return Object.keys(map);
+      }
+
+      function getFilteredOutfits() {
+        var q = state.search.trim().toLowerCase();
+        return OUTFITS.filter(function (o) {
+          if (state.category !== "ALL" && o.category !== state.category) return false;
+          if (state.hellerColor !== "ALL" && getOutfitHellerIds(o).indexOf(state.hellerColor) === -1) return false;
+          if (q) {
+            var blob = (
+              o.title + " " + o.mood + " " + o.chordTitle + " " +
+              o.psychology + " " + o.balanceTip + " " + o.occasions + " " +
+              o.bands.map(function (b) {
+                var sh = SHADES[b.shade];
+                return sh ? sh.name + " " + HELLER_13[sh.hellerId].name : "";
+              }).join(" ")
+            ).toLowerCase();
+            if (blob.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("COPIADO: " + text);
+          }).catch(function () { fallbackCopy(text); });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("COPIADO: " + text);
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      function buildStatRow(label, pct, fillClass) {
+        var row = document.createElement("div");
+        row.className = "stat-row";
+        var head = document.createElement("div");
+        head.className = "stat-head";
+        var l = document.createElement("span");
+        l.textContent = label;
+        var v = document.createElement("span");
+        v.textContent = pct + "%";
+        head.appendChild(l);
+        head.appendChild(v);
+
+        var track = document.createElement("div");
+        track.className = "stat-track";
+        var fill = document.createElement("div");
+        fill.className = fillClass;
+        fill.style.width = Math.min(100, pct * 2) + "%";
+        track.appendChild(fill);
+
+        row.appendChild(head);
+        row.appendChild(track);
+        return row;
+      }
+
+      /* =====================================================================
+         6. DOSSIÊ LATERAL (COR OU CONJUNTO)
+      ===================================================================== */
+      function addDossierBlock(label, text) {
+        var box = document.createElement("div");
+        box.className = "dossier-block";
+        var lbl = document.createElement("div");
+        lbl.className = "dossier-label";
+        lbl.textContent = label;
+        var p = document.createElement("p");
+        p.className = "dossier-text";
+        p.textContent = text;
+        box.appendChild(lbl);
+        box.appendChild(p);
+        drawerBody.appendChild(box);
+      }
+
+      function openShadeDossier(shadeKey) {
+        if (!Object.prototype.hasOwnProperty.call(SHADES, shadeKey)) return;
+        var shade = SHADES[shadeKey];
+        var h = HELLER_13[shade.hellerId];
+
+        drawerChip.style.backgroundColor = shade.hex;
+        drawerTitle.textContent = shade.name;
+        drawerSub.textContent = shade.hex + " • FAMÍLIA EVA HELLER: " + h.name.toUpperCase();
+
+        clearEl(drawerBody);
+
+        var statsBox = document.createElement("div");
+        statsBox.className = "stat-bars";
+        statsBox.appendChild(buildStatRow("PREFERÊNCIA (PESQUISA EVA HELLER — 2.000 PESSOAS)", h.favPct, "stat-fill-fav"));
+        statsBox.appendChild(buildStatRow("REJEIÇÃO (MENOS APRECIADA ISOLADAMENTE)", h.rejPct, "stat-fill-rej"));
+        drawerBody.appendChild(statsBox);
+
+        addDossierBlock("TESE CENTRAL NO LIVRO", h.tagline);
+        addDossierBlock("POLO POSITIVO", h.positive);
+        addDossierBlock("POLO NEGATIVO / AMBIVALÊNCIA", h.negative);
+        addDossierBlock("COR CONTRÁRIA PSICOLÓGICA", h.opposite);
+        addDossierBlock("LEITURA NO VESTUÁRIO", h.fashionNote);
+
+        var chordsBox = document.createElement("div");
+        chordsBox.className = "dossier-block";
+        var clbl = document.createElement("div");
+        clbl.className = "dossier-label";
+        clbl.textContent = "ACORDES CROMÁTICOS DO LIVRO";
+        chordsBox.appendChild(clbl);
+        for (var i = 0; i < h.chords.length; i++) {
+          var cp = document.createElement("div");
+          cp.className = "chord-pill";
+          cp.textContent = h.chords[i];
+          chordsBox.appendChild(cp);
+        }
+        drawerBody.appendChild(chordsBox);
+
+        var row = document.createElement("div");
+        row.className = "lab-action-row";
+
+        var btnCopy = document.createElement("button");
+        btnCopy.type = "button";
+        btnCopy.className = "btn-secondary";
+        btnCopy.textContent = "COPIAR HEX (" + shade.hex + ")";
+        btnCopy.addEventListener("click", function () { copyText(shade.hex); });
+
+        var btnFilter = document.createElement("button");
+        btnFilter.type = "button";
+        btnFilter.className = "btn-primary";
+        btnFilter.textContent = "VER OUTFITS COM " + h.name.toUpperCase();
+        btnFilter.addEventListener("click", function () {
+          closeDrawer();
+          switchTab("outfits");
+          state.category = "ALL";
+          state.hellerColor = h.id;
+          state.singleIndex = 0;
+          renderCategoryFilters();
+          renderColorFilters();
+          renderOutfits();
+        });
+
+        row.appendChild(btnCopy);
+        row.appendChild(btnFilter);
+        drawerBody.appendChild(row);
+        openDrawer();
+      }
+
+      function openOutfitDossier(outfit) {
+        var primaryShade = SHADES[outfit.ratio[0].shade];
+        drawerChip.style.backgroundColor = primaryShade.hex;
+        drawerTitle.textContent = "OUTFIT // " + outfit.id + " — " + outfit.title;
+        drawerSub.textContent = outfit.mood + " • PROPORÇÃO " + outfit.ratioLabel;
+
+        clearEl(drawerBody);
+        addDossierBlock("ACORDE CROMÁTICO", outfit.chordTitle);
+        addDossierBlock("PSICOLOGIA DAS CORES (EVA HELLER)", outfit.psychology);
+        addDossierBlock("EQUILÍBRIO & ACABAMENTO", outfit.balanceTip);
+        addDossierBlock("OCASIÕES IDEAIS", outfit.occasions);
+
+        var piecesBox = document.createElement("div");
+        piecesBox.className = "dossier-block";
+        var plbl = document.createElement("div");
+        plbl.className = "dossier-label";
+        plbl.textContent = "PEÇAS DA CABEÇA AOS PÉS (CLIQUE PARA LER A COR)";
+        piecesBox.appendChild(plbl);
+
+        for (var i = 0; i < outfit.bands.length; i++) {
+          (function (b) {
+            var sh = SHADES[b.shade];
+            var h = HELLER_13[sh.hellerId];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "swatch-btn";
+            btn.style.width = "100%";
+            btn.style.justifyContent = "space-between";
+            btn.style.padding = "8px 10px";
+
+            var left = document.createElement("span");
+            left.style.display = "inline-flex";
+            left.style.alignItems = "center";
+            left.style.gap = "8px";
+            var box = document.createElement("span");
+            box.className = "swatch-box";
+            box.style.backgroundColor = sh.hex;
+            var txt = document.createElement("span");
+            txt.textContent = b.part + " — " + sh.name;
+            left.appendChild(box);
+            left.appendChild(txt);
+
+            var right = document.createElement("span");
+            right.style.color = "#9A9AA3";
+            right.textContent = h.name + " (FAV " + h.favPct + "% / REJ " + h.rejPct + "%)";
+
+            btn.appendChild(left);
+            btn.appendChild(right);
+            btn.addEventListener("click", function () { openShadeDossier(b.shade); });
+            piecesBox.appendChild(btn);
+          })(outfit.bands[i]);
+        }
+        drawerBody.appendChild(piecesBox);
+
+        var row = document.createElement("div");
+        row.className = "lab-action-row";
+
+        var btnEdit = document.createElement("button");
+        btnEdit.type = "button";
+        btnEdit.className = "btn-secondary";
+        btnEdit.textContent = "EDITAR NO LABORATÓRIO";
+        btnEdit.addEventListener("click", function () {
+          loadOutfitIntoLab(outfit);
+          closeDrawer();
+          switchTab("lab");
+          showToast("OUTFIT CARREGADO NO LABORATÓRIO");
+        });
+
+        var btnPng = document.createElement("button");
+        btnPng.type = "button";
+        btnPng.className = "btn-primary";
+        btnPng.textContent = "EXPORTAR PNG (1080×1350)";
+        btnPng.addEventListener("click", function () {
+          exportCardPNG(outfit.title, "OUTFIT // " + outfit.id + " • " + outfit.ratioLabel, outfit.chordTitle, outfit.psychology, outfit.bands);
+        });
+
+        row.appendChild(btnEdit);
+        row.appendChild(btnPng);
+        drawerBody.appendChild(row);
+
+        openDrawer();
+      }
+
+      function loadOutfitIntoLab(outfit) {
+        var b = outfit.bands;
+        if (b.length >= 5) {
+          state.lab = { head: b[0].shade, top: b[1].shade, acc: b[2].shade, bot: b[3].shade, shoe: b[4].shade };
+        } else if (b.length === 4) {
+          state.lab = { head: b[0].shade, top: b[1].shade, acc: "prata", bot: b[2].shade, shoe: b[3].shade };
+        }
+        renderLabSlots();
+        renderLabPreview();
+      }
+
+      function openDrawer() {
+        drawerBackdrop.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+
+      /* =====================================================================
+         7. RENDERIZAÇÃO DA ABA 1 (36 CONJUNTOS)
+      ===================================================================== */
+      function renderCategoryFilters() {
+        var label = catFiltersEl.querySelector(".filter-label");
+        clearEl(catFiltersEl);
+        catFiltersEl.appendChild(label);
+
+        for (var i = 0; i < CATEGORIES.length; i++) {
+          (function (cat) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip-btn" + (state.category === cat.id ? " active" : "");
+            btn.textContent = cat.label;
+            btn.addEventListener("click", function () {
+              state.category = cat.id;
+              state.singleIndex = 0;
+              renderCategoryFilters();
+              renderOutfits();
+            });
+            catFiltersEl.appendChild(btn);
+          })(CATEGORIES[i]);
+        }
+      }
+
+      function renderColorFilters() {
+        var label = colorFiltersEl.querySelector(".filter-label");
+        clearEl(colorFiltersEl);
+        colorFiltersEl.appendChild(label);
+
+        var allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "chip-btn" + (state.hellerColor === "ALL" ? " active" : "");
+        allBtn.textContent = "TODAS";
+        allBtn.addEventListener("click", function () {
+          state.hellerColor = "ALL";
+          state.singleIndex = 0;
+          renderColorFilters();
+          renderOutfits();
+        });
+        colorFiltersEl.appendChild(allBtn);
+
+        var keys = Object.keys(HELLER_13);
+        for (var i = 0; i < keys.length; i++) {
+          (function (k) {
+            var h = HELLER_13[k];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip-btn" + (state.hellerColor === k ? " active" : "");
+
+            var dot = document.createElement("span");
+            dot.className = "chip-dot";
+            dot.style.backgroundColor = h.hex;
+
+            var txt = document.createElement("span");
+            txt.textContent = h.name;
+
+            btn.appendChild(dot);
+            btn.appendChild(txt);
+            btn.addEventListener("click", function () {
+              state.hellerColor = k;
+              state.singleIndex = 0;
+              renderColorFilters();
+              renderOutfits();
+            });
+            colorFiltersEl.appendChild(btn);
+          })(keys[i]);
+        }
+      }
+
+      function buildOutfitCard(outfit) {
+        var card = document.createElement("article");
+        card.className = "outfit-card";
+
+        var head = document.createElement("div");
+        head.className = "card-head";
+        var left = document.createElement("div");
+        var code = document.createElement("div");
+        code.className = "card-code";
+        code.textContent = "OUTFIT // " + outfit.id + " • " + outfit.mood;
+        var title = document.createElement("h2");
+        title.className = "card-title";
+        title.textContent = outfit.title;
+        left.appendChild(code);
+        left.appendChild(title);
+
+        var ratio = document.createElement("span");
+        ratio.className = "card-ratio";
+        ratio.textContent = outfit.ratioLabel;
+        head.appendChild(left);
+        head.appendChild(ratio);
+        card.appendChild(head);
+
+        var ratioBar = document.createElement("div");
+        ratioBar.className = "ratio-bar";
+        for (var r = 0; r < outfit.ratio.length; r++) {
+          (function (seg) {
+            var sh = SHADES[seg.shade];
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "ratio-seg";
+            b.style.width = seg.pct + "%";
+            b.style.backgroundColor = sh.hex;
+            b.title = sh.name + " (" + seg.pct + "%) — Clique para psicologia";
+            b.addEventListener("click", function () { openShadeDossier(seg.shade); });
+            ratioBar.appendChild(b);
+          })(outfit.ratio[r]);
+        }
+        card.appendChild(ratioBar);
+
+        var stage = document.createElement("div");
+        stage.className = "silhouette-stage";
+        for (var b = 0; b < outfit.bands.length; b++) {
+          (function (band) {
+            var sh = SHADES[band.shade];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "color-band" + (sh.tex ? " " + sh.tex : "");
+            btn.style.height = band.height + "px";
+            btn.style.backgroundColor = sh.hex;
+            btn.setAttribute("aria-label", band.part + " em " + sh.name);
+
+            var lbl = document.createElement("span");
+            lbl.className = "band-label";
+            lbl.textContent = band.part;
+
+            var hex = document.createElement("span");
+            hex.className = "band-hex";
+            hex.textContent = sh.hex;
+
+            btn.appendChild(lbl);
+            btn.appendChild(hex);
+            btn.addEventListener("click", function () { openShadeDossier(band.shade); });
+            stage.appendChild(btn);
+          })(outfit.bands[b]);
+        }
+        card.appendChild(stage);
+
+        var hellerBox = document.createElement("div");
+        hellerBox.className = "heller-card-box";
+        var chordTag = document.createElement("div");
+        chordTag.className = "heller-chord-tag";
+        chordTag.textContent = "EVA HELLER // " + outfit.chordTitle;
+        var summary = document.createElement("p");
+        summary.className = "heller-summary";
+        summary.textContent = outfit.psychology;
+        var miniRule = document.createElement("div");
+        miniRule.className = "heller-mini-rule";
+        miniRule.textContent = "USO: " + outfit.occasions;
+        hellerBox.appendChild(chordTag);
+        hellerBox.appendChild(summary);
+        hellerBox.appendChild(miniRule);
+        card.appendChild(hellerBox);
+
+        var swatches = document.createElement("div");
+        swatches.className = "card-swatches";
+        var seen = {};
+        for (var s = 0; s < outfit.bands.length; s++) {
+          var sk = outfit.bands[s].shade;
+          if (seen[sk]) continue;
+          seen[sk] = true;
+          (function (key) {
+            var sh = SHADES[key];
+            var sw = document.createElement("button");
+            sw.type = "button";
+            sw.className = "swatch-btn";
+            var box = document.createElement("span");
+            box.className = "swatch-box";
+            box.style.backgroundColor = sh.hex;
+            var nm = document.createElement("span");
+            nm.textContent = sh.name;
+            sw.appendChild(box);
+            sw.appendChild(nm);
+            sw.addEventListener("click", function () { openShadeDossier(key); });
+            swatches.appendChild(sw);
+          })(sk);
+        }
+        card.appendChild(swatches);
+
+        var footer = document.createElement("div");
+        footer.className = "card-footer-actions";
+
+        var btnDossier = document.createElement("button");
+        btnDossier.type = "button";
+        btnDossier.className = "btn-card-action";
+        btnDossier.textContent = "DOSSIÊ EVA HELLER ↗";
+        btnDossier.addEventListener("click", function () { openOutfitDossier(outfit); });
+
+        var btnLab = document.createElement("button");
+        btnLab.type = "button";
+        btnLab.className = "btn-card-action";
+        btnLab.textContent = "LAB";
+        btnLab.title = "Editar esta paleta no Laboratório";
+        btnLab.addEventListener("click", function () {
+          loadOutfitIntoLab(outfit);
+          switchTab("lab");
+          showToast("CARREGADO NO LABORATÓRIO");
+        });
+
+        var btnPng = document.createElement("button");
+        btnPng.type = "button";
+        btnPng.className = "btn-card-action";
+        btnPng.textContent = "PNG";
+        btnPng.title = "Exportar card 1080×1350";
+        btnPng.addEventListener("click", function () {
+          exportCardPNG(outfit.title, "OUTFIT // " + outfit.id + " • " + outfit.ratioLabel, outfit.chordTitle, outfit.psychology, outfit.bands);
+        });
+
+        footer.appendChild(btnDossier);
+        footer.appendChild(btnLab);
+        footer.appendChild(btnPng);
+        card.appendChild(footer);
+
+        return card;
+      }
+
+      function renderOutfits() {
+        var list = getFilteredOutfits();
+        resultsCountEl.textContent = list.length + (list.length === 1 ? " CONJUNTO" : " CONJUNTOS");
+        clearEl(outfitsGridEl);
+
+        if (list.length === 0) {
+          outfitsGridEl.classList.remove("single-mode");
+          singleNavEl.classList.remove("is-visible");
+          var empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "Nenhum conjunto encontrado com esses filtros. Limpe a busca ou troque o clima/cor.";
+          outfitsGridEl.appendChild(empty);
+          return;
+        }
+
+        if (state.singleIndex >= list.length) state.singleIndex = 0;
+
+        if (state.viewMode === "single") {
+          outfitsGridEl.classList.add("single-mode");
+          singleNavEl.classList.add("is-visible");
+          outfitsGridEl.appendChild(buildOutfitCard(list[state.singleIndex]));
+          singleCounterEl.textContent = String(state.singleIndex + 1).padStart(2, "0") + " / " + String(list.length).padStart(2, "0");
+        } else {
+          outfitsGridEl.classList.remove("single-mode");
+          singleNavEl.classList.remove("is-visible");
+          for (var i = 0; i < list.length; i++) {
+            outfitsGridEl.appendChild(buildOutfitCard(list[i]));
+          }
+        }
+      }
+
+      /* =====================================================================
+         8. RENDERIZAÇÃO DA ABA 2 (ATLAS DAS 13 CORES)
+      ===================================================================== */
+      function renderAtlas() {
+        clearEl(atlasGridEl);
+        var keys = Object.keys(HELLER_13);
+
+        for (var i = 0; i < keys.length; i++) {
+          (function (key, idx) {
+            var h = HELLER_13[key];
+            var card = document.createElement("article");
+            card.className = "heller-color-card";
+
+            var banner = document.createElement("div");
+            banner.className = "hc-banner";
+            banner.style.backgroundColor = h.hex;
+
+            var name = document.createElement("span");
+            name.className = "hc-name";
+            name.textContent = String(idx + 1).padStart(2, "0") + ". " + h.name;
+
+            var rank = document.createElement("span");
+            rank.className = "hc-rank";
+            rank.textContent = "FAV " + h.favPct + "% • REJ " + h.rejPct + "%";
+
+            banner.appendChild(name);
+            banner.appendChild(rank);
+            card.appendChild(banner);
+
+            var body = document.createElement("div");
+            body.className = "hc-body";
+
+            var tag = document.createElement("p");
+            tag.className = "hc-tagline";
+            tag.textContent = h.tagline;
+            body.appendChild(tag);
+
+            var bars = document.createElement("div");
+            bars.className = "stat-bars";
+            bars.appendChild(buildStatRow("PREFERÊNCIA", h.favPct, "stat-fill-fav"));
+            bars.appendChild(buildStatRow("REJEIÇÃO", h.rejPct, "stat-fill-rej"));
+            body.appendChild(bars);
+
+            var sections = [
+              ["POLO POSITIVO", h.positive],
+              ["POLO NEGATIVO / CONTRASTE", h.negative],
+              ["COR CONTRÁRIA PSICOLÓGICA", h.opposite],
+              ["NO VESTUÁRIO", h.fashionNote]
+            ];
+            for (var s = 0; s < sections.length; s++) {
+              var w = document.createElement("div");
+              var st = document.createElement("div");
+              st.className = "hc-section-title";
+              st.textContent = sections[s][0];
+              var sp = document.createElement("p");
+              sp.className = "hc-text";
+              sp.textContent = sections[s][1];
+              w.appendChild(st);
+              w.appendChild(sp);
+              body.appendChild(w);
+            }
+
+            var chWrap = document.createElement("div");
+            chWrap.className = "hc-chords";
+            var chT = document.createElement("div");
+            chT.className = "hc-section-title";
+            chT.textContent = "ACORDES CROMÁTICOS";
+            chWrap.appendChild(chT);
+            for (var c = 0; c < h.chords.length; c++) {
+              var cp = document.createElement("div");
+              cp.className = "chord-pill";
+              cp.textContent = h.chords[c];
+              chWrap.appendChild(cp);
+            }
+            body.appendChild(chWrap);
+            card.appendChild(body);
+
+            var footBtn = document.createElement("button");
+            footBtn.type = "button";
+            footBtn.className = "hc-foot-btn";
+            footBtn.textContent = "VER CONJUNTOS COM " + h.name.toUpperCase() + " →";
+            footBtn.addEventListener("click", function () {
+              state.category = "ALL";
+              state.hellerColor = key;
+              state.search = "";
+              searchInput.value = "";
+              state.singleIndex = 0;
+              switchTab("outfits");
+              renderCategoryFilters();
+              renderColorFilters();
+              renderOutfits();
+            });
+            card.appendChild(footBtn);
+            atlasGridEl.appendChild(card);
+          })(keys[i], i);
+        }
+      }
+
+      /* =====================================================================
+         9. RENDERIZAÇÃO DA ABA 3 (ACORDES & CORES CONTRÁRIAS)
+      ===================================================================== */
+      function renderChordsAndOpposites() {
+        clearEl(chordsGridEl);
+        for (var i = 0; i < HELLER_CHORDS.length; i++) {
+          (function (ch) {
+            var card = document.createElement("article");
+            card.className = "chord-card";
+
+            var strip = document.createElement("div");
+            strip.className = "chord-strip";
+            for (var c = 0; c < ch.colors.length; c++) {
+              var s = document.createElement("span");
+              s.style.flex = "1";
+              s.style.backgroundColor = ch.colors[c];
+              strip.appendChild(s);
+            }
+            card.appendChild(strip);
+
+            var body = document.createElement("div");
+            body.className = "chord-body";
+
+            var head = document.createElement("div");
+            head.className = "chord-head";
+            var h3 = document.createElement("h3");
+            h3.textContent = ch.title;
+            head.appendChild(h3);
+            body.appendChild(head);
+
+            var badge = document.createElement("div");
+            badge.className = "chord-pill";
+            badge.textContent = ch.badge;
+            body.appendChild(badge);
+
+            var p = document.createElement("p");
+            p.className = "hc-text";
+            p.textContent = ch.desc;
+            body.appendChild(p);
+            card.appendChild(body);
+
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "hc-foot-btn";
+            btn.textContent = "TESTAR ESTE ACORDE NO LABORATÓRIO →";
+            btn.addEventListener("click", function () {
+              state.lab = Object.assign({}, ch.labCfg);
+              renderLabSlots();
+              renderLabPreview();
+              switchTab("lab");
+              showToast("ACORDE CARREGADO NO LABORATÓRIO");
+            });
+            card.appendChild(btn);
+            chordsGridEl.appendChild(card);
+          })(HELLER_CHORDS[i]);
+        }
+
+        clearEl(oppositesTbodyEl);
+        for (var j = 0; j < OPPOSITES_DATA.length; j++) {
+          var op = OPPOSITES_DATA[j];
+          var tr = document.createElement("tr");
+
+          var td1 = document.createElement("td");
+          td1.style.fontFamily = "var(--font-mono)";
+          td1.style.fontWeight = "700";
+          td1.style.whiteSpace = "nowrap";
+          td1.textContent = op.pair;
+
+          var td2 = document.createElement("td");
+          td2.style.color = "#C9C9D1";
+          td2.textContent = op.tension;
+
+          var td3 = document.createElement("td");
+          td3.style.color = "#F4F3EF";
+          td3.textContent = op.fashion;
+
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tr.appendChild(td3);
+          oppositesTbodyEl.appendChild(tr);
+        }
+      }
+
+      /* =====================================================================
+         10. LABORATÓRIO COMBINATÓRIO + DIAGNÓSTICO EVA HELLER (ABA 4)
+      ===================================================================== */
+      function analyzeLabCombination(cfg) {
+        var counts = {};
+        for (var i = 0; i < LAB_SLOTS.length; i++) {
+          var s = LAB_SLOTS[i];
+          var sh = SHADES[cfg[s.key]];
+          var hid = sh.hellerId;
+          counts[hid] = (counts[hid] || 0) + s.weight;
+        }
+
+        var has = function (id) { return !!counts[id]; };
+        var distinct = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+        var dominant = HELLER_13[distinct[0]];
+        var secondary = distinct[1] ? HELLER_13[distinct[1]] : null;
+
+        var chordName = "Acorde Personalizado (" + distinct.map(function (k) { return HELLER_13[k].name; }).join(" + ") + ")";
+        var reading = "";
+        var warning = "";
+
+        if (distinct.length === 1) {
+          chordName = "Monocromático Integral — " + dominant.name;
+          reading = "Concentração total em " + dominant.name + ". " + dominant.tagline + " Sem contraste cromático entre peças, a sofisticação depende da mistura de texturas e do acabamento.";
+          if (dominant.id === "preto") {
+            warning = "Regra de Eva Heller: sem condições impecáveis (corte e tecido sem desbotamento involuntário), o preto logo perde sua elegância. Misture sarja, nylon e 5% de prata.";
+          } else if (dominant.id === "cinza" || dominant.id === "marrom") {
+            warning = "Alerta de Eva Heller: " + dominant.name + " tem alta rejeição isolada (" + dominant.rejPct + "%). Adicione 10% de Off-White ou Prata para iluminar o visual.";
+          } else {
+            warning = "Dica de equilíbrio: varie a luminosidade entre a peça de cima e a de baixo para evitar silhueta chapada.";
+          }
+        } else if (has("preto") && has("vermelho")) {
+          chordName = "Acorde do Perigo & Proibido (Eva Heller)";
+          reading = "Preto + Vermelho é uma das combinações mais intensas do livro: o preto (cor da negação) transforma o calor do vermelho em poder, transgressão e presença dramática.";
+          warning = has("branco") || has("prata")
+            ? "Equilíbrio bem resolvido: o ponto claro (" + (has("branco") ? "Branco" : "Prata") + ") traz respiro à dupla."
+            : "Sugestão: adicionar 10% de branco na camada interna ou prata no acessório suaviza a rigidez.";
+        } else if (has("preto") && has("amarelo")) {
+          chordName = "Acorde da Advertência & Egoísmo (Eva Heller)";
+          reading = "Amarelo + Preto gera o maior contraste legível da natureza. Na psicologia de Heller, evoca alerta e individualismo extremo — excelente para streetwear de impacto.";
+          warning = has("branco")
+            ? "O branco amortiza o peso do preto + amarelo e puxa o visual para o esportivo contemporâneo."
+            : "Alerta do livro: sem branco ou tom ocre suavizado, preto + amarelo pode parecer agressivo ou sinalização industrial.";
+        } else if (has("preto") && has("violeta")) {
+          chordName = "Acorde do Mistério & Introversão (Eva Heller)";
+          reading = "Combinação citada diretamente por Heller como misteriosa, introvertida e original (violeta lidera 'O Original' com 23%).";
+          warning = has("prata") || has("ouro")
+            ? "O metal nobre valoriza o passado imperial da púrpura e traz acabamento contemporâneo."
+            : "Teste prata no acessório para iluminar o mistério sem perder a sobriedade.";
+        } else if (has("violeta") && has("laranja")) {
+          chordName = "Acorde de O Original (Eva Heller)";
+          reading = "Você ativou os dois líderes do acorde de 'O Original' (violeta 23% + laranja 19%). Visual criativo, pouco convencional e memorável.";
+          warning = has("preto") || has("cinza")
+            ? "Boa âncora neutra: o fundo escuro/cinza impede excesso visual."
+            : "Inclua preto estonado ou grafite na calça para estruturar a ousadia da dupla.";
+        } else if (has("preto") && (has("prata") || has("ouro")) && has("branco")) {
+          chordName = "Acorde Clássico da Elegância (Eva Heller)";
+          reading = "Combinação exata da elegância no livro: preto + branco + " + (has("ouro") ? "ouro (solenidade clássica)" : "prata (modernidade veloz)") + ".";
+          warning = has("ouro") && has("prata")
+            ? "Atenção térmica: evite competir ouro e prata em igual peso; escolha apenas um metal principal."
+            : "Risco mínimo e elegância máxima: capriche no caimento das peças.";
+        } else if (has("azul") && has("branco") && has("prata")) {
+          chordName = "Acorde da Inteligência & Ciência (Eva Heller)";
+          reading = "Azul (45% preferência) + Branco (1% rejeição) + Prata (18% moderno): clareza intelectual, exatidão e frescor limpo.";
+          warning = "Aceitação altíssima; ideal para trabalho criativo, dias claros e estética limpa.";
+        } else if (has("marrom") && has("verde")) {
+          chordName = "Acorde da Naturalidade & Aconchego (Eva Heller)";
+          reading = "Verde + Marrom redimem a rejeição abstrata do marrom (20%) e ativam sua faceta mais acolhedora: terra, abrigo, natureza e autenticidade.";
+          warning = has("branco") || has("laranja") || has("amarelo")
+            ? "Equilíbrio completo: o toque claro/quente finaliza o acorde clássico de outono."
+            : "Experimente adicionar 10% de Off-White perto do rosto para iluminar o conjunto.";
+        } else if (has("marrom") && has("cinza") && has("preto") && !has("branco")) {
+          chordName = "Zona de Peso & Sobriedade Fechada";
+          reading = "Marrom (20% rejeição) + Cinza (14% rejeição) + Preto sem ponto de luz tendem à leitura fechada, antiquada ou monótona descrita por Heller.";
+          warning = "Ajuste recomendado: troque a camiseta ou o calçado para Off-White/Branco ou acrescente Prata.";
+        } else if (has("rosa") && (has("branco") || has("azul") || has("cinza"))) {
+          chordName = "Acorde da Cortesia & Meio-Termo (Eva Heller)";
+          reading = "O rosa reúne atributos positivos de charme, ternura e força não-bruta. Com " + (secondary ? secondary.name : dominant.name) + ", cria visual contemporâneo e equilibrado.";
+          warning = "Modelagens retas ou boxy dão peso urbano perfeito para acompanhar a suavidade do rosa.";
+        } else {
+          reading = "Base guiada por " + dominant.name + " (~" + counts[distinct[0]] + "%) — " + dominant.tagline + (secondary ? " — modulada por " + secondary.name + " (~" + counts[distinct[1]] + "%), somando nuances de " + secondary.positive.split(",")[0].toLowerCase() + " e " + (secondary.positive.split(",")[1] || "contraste").trim().toLowerCase() + "." : ".");
+          warning = distinct.length >= 4
+            ? "Atenção: você misturou " + distinct.length + " famílias cromáticas distintas. Concentrar em até 3 famílias (60/30/10) costuma dar muito mais força ao acorde."
+            : "Proporção limpa (" + distinct.length + " famílias). Teste 'Regra do Sanduíche' para repetir a cor do topo na base.";
+        }
+
+        var sandwich = cfg.head === cfg.shoe || cfg.head === cfg.bot;
+        return { chordName: chordName, reading: reading, warning: warning, counts: counts, distinct: distinct, sandwich: sandwich };
+      }
+
+      function renderLabPresets() {
+        clearEl(labPresetsEl);
+        for (var i = 0; i < LAB_PRESETS.length; i++) {
+          (function (preset) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip-btn";
+            btn.textContent = preset.name;
+            btn.addEventListener("click", function () {
+              state.lab = Object.assign({}, preset.cfg);
+              renderLabSlots();
+              renderLabPreview();
+            });
+            labPresetsEl.appendChild(btn);
+          })(LAB_PRESETS[i]);
+        }
+      }
+
+      function renderLabSlots() {
+        clearEl(labSlotsEl);
+        var shadeKeys = Object.keys(SHADES);
+
+        for (var i = 0; i < LAB_SLOTS.length; i++) {
+          (function (slot) {
+            var block = document.createElement("div");
+            block.className = "slot-block";
+
+            var head = document.createElement("div");
+            head.className = "slot-head";
+            var lbl = document.createElement("span");
+            lbl.textContent = slot.label;
+            var sel = document.createElement("span");
+            sel.className = "slot-selected";
+            sel.textContent = SHADES[state.lab[slot.key]].name;
+            head.appendChild(lbl);
+            head.appendChild(sel);
+            block.appendChild(head);
+
+            var picker = document.createElement("div");
+            picker.className = "palette-picker";
+            for (var j = 0; j < shadeKeys.length; j++) {
+              (function (sk) {
+                var sh = SHADES[sk];
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "pick-swatch" + (state.lab[slot.key] === sk ? " selected" : "");
+                btn.style.backgroundColor = sh.hex;
+                btn.title = sh.name + " (" + HELLER_13[sh.hellerId].name + ")";
+                btn.setAttribute("aria-label", slot.label + ": " + sh.name);
+                btn.addEventListener("click", function () {
+                  state.lab[slot.key] = sk;
+                  renderLabSlots();
+                  renderLabPreview();
+                });
+                picker.appendChild(btn);
+              })(shadeKeys[j]);
+            }
+            block.appendChild(picker);
+            labSlotsEl.appendChild(block);
+          })(LAB_SLOTS[i]);
+        }
+      }
+
+      function renderLabPreview() {
+        var result = analyzeLabCombination(state.lab);
+
+        clearEl(labRatioBarEl);
+        for (var d = 0; d < result.distinct.length; d++) {
+          (function (hid) {
+            var h = HELLER_13[hid];
+            var seg = document.createElement("button");
+            seg.type = "button";
+            seg.className = "ratio-seg";
+            seg.style.width = result.counts[hid] + "%";
+            seg.style.backgroundColor = h.hex;
+            seg.title = h.name + " (~" + result.counts[hid] + "%)";
+            labRatioBarEl.appendChild(seg);
+          })(result.distinct[d]);
+        }
+
+        clearEl(labStageEl);
+        for (var i = 0; i < LAB_SLOTS.length; i++) {
+          (function (slot) {
+            var sk = state.lab[slot.key];
+            var sh = SHADES[sk];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "color-band" + (sh.tex ? " " + sh.tex : "");
+            btn.style.height = slot.height + "px";
+            btn.style.backgroundColor = sh.hex;
+
+            var lbl = document.createElement("span");
+            lbl.className = "band-label";
+            lbl.textContent = slot.label.slice(4).split(" (")[0] + " • " + sh.name;
+
+            var hex = document.createElement("span");
+            hex.className = "band-hex";
+            hex.textContent = HELLER_13[sh.hellerId].name.toUpperCase();
+
+            btn.appendChild(lbl);
+            btn.appendChild(hex);
+            btn.addEventListener("click", function () { openShadeDossier(sk); });
+            labStageEl.appendChild(btn);
+          })(LAB_SLOTS[i]);
+        }
+
+        clearEl(labAnalysisEl);
+
+        var badge = document.createElement("span");
+        badge.className = "analysis-badge";
+        badge.textContent = result.chordName;
+        labAnalysisEl.appendChild(badge);
+
+        var pRead = document.createElement("p");
+        pRead.className = "dossier-text";
+        pRead.textContent = result.reading;
+        labAnalysisEl.appendChild(pRead);
+
+        var pWarn = document.createElement("p");
+        pWarn.className = "hc-text";
+        pWarn.textContent = result.warning;
+        labAnalysisEl.appendChild(pWarn);
+
+        var meta = document.createElement("div");
+        meta.className = "chord-pill";
+        meta.textContent =
+          "FAMÍLIAS: " + result.distinct.length +
+          " • SANDUÍCHE VISUAL: " + (result.sandwich ? "ATIVO" : "LIVRE") +
+          " • PROPORÇÃO: " + result.distinct.map(function (k) { return HELLER_13[k].name + " " + result.counts[k] + "%"; }).join(" / ");
+        labAnalysisEl.appendChild(meta);
+      }
+
+      function loadSaved() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (_) { return []; }
+      }
+
+      function saveSaved(list) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+      }
+
+      function renderSaved() {
+        var list = loadSaved();
+        clearEl(savedGridEl);
+        if (list.length === 0) {
+          var empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "Nenhum conjunto salvo ainda. Monte sua paleta acima e clique em SALVAR CONJUNTO.";
+          savedGridEl.appendChild(empty);
+          return;
+        }
+
+        for (var i = 0; i < list.length; i++) {
+          (function (item, idx) {
+            var card = document.createElement("div");
+            card.className = "saved-mini";
+
+            var title = document.createElement("div");
+            title.className = "card-code";
+            title.textContent = item.chordName;
+            card.appendChild(title);
+
+            var strip = document.createElement("div");
+            strip.className = "saved-strip";
+            for (var s = 0; s < LAB_SLOTS.length; s++) {
+              var span = document.createElement("span");
+              span.style.backgroundColor = SHADES[item.cfg[LAB_SLOTS[s].key]].hex;
+              strip.appendChild(span);
+            }
+            card.appendChild(strip);
+
+            var actions = document.createElement("div");
+            actions.className = "filter-group";
+
+            var btnLoad = document.createElement("button");
+            btnLoad.type = "button";
+            btnLoad.className = "chip-btn";
+            btnLoad.textContent = "CARREGAR";
+            btnLoad.addEventListener("click", function () {
+              state.lab = Object.assign({}, item.cfg);
+              renderLabSlots();
+              renderLabPreview();
+              showToast("CONJUNTO CARREGADO");
+            });
+
+            var btnDel = document.createElement("button");
+            btnDel.type = "button";
+            btnDel.className = "chip-btn";
+            btnDel.textContent = "REMOVER";
+            btnDel.addEventListener("click", function () {
+              var cur = loadSaved();
+              cur.splice(idx, 1);
+              saveSaved(cur);
+              renderSaved();
+            });
+
+            actions.appendChild(btnLoad);
+            actions.appendChild(btnDel);
+            card.appendChild(actions);
+            savedGridEl.appendChild(card);
+          })(list[i], i);
+        }
+      }
+
+      /* =====================================================================
+         11. EXPORTAÇÃO PNG 1080×1350 (CARROSSEL TIKTOK / IG)
+      ===================================================================== */
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        var words = text.split(" ");
+        var line = "";
+        var lines = 0;
+        for (var n = 0; n < words.length; n++) {
+          var test = line + words[n] + " ";
+          if (ctx.measureText(test).width > maxWidth && n > 0) {
+            ctx.fillText(line.trim(), x, y);
+            line = words[n] + " ";
+            y += lineHeight;
+            lines++;
+            if (lines >= maxLines - 1) break;
+          } else {
+            line = test;
+          }
+        }
+        if (line.trim()) ctx.fillText(line.trim(), x, y);
+      }
+
+      function exportCardPNG(title, subtitle, chordTitle, psychology, bands) {
+        var canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1350;
+        var ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#09090A";
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        ctx.strokeStyle = "#2A2A32";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(48, 48, 984, 1254);
+
+        ctx.fillStyle = "#9A9AA3";
+        ctx.font = "600 20px monospace";
+        ctx.fillText("ACHADOSTRACKKRR // ATLAS EVA HELLER", 88, 106);
+
+        ctx.fillStyle = "#F4F3EF";
+        ctx.font = "700 42px -apple-system, Helvetica, Arial, sans-serif";
+        ctx.fillText(title.toUpperCase(), 88, 160);
+
+        ctx.fillStyle = "#9A9AA3";
+        ctx.font = "500 21px monospace";
+        ctx.fillText(subtitle.toUpperCase(), 88, 198);
+
+        var totalH = 0;
+        for (var i = 0; i < bands.length; i++) totalH += bands[i].height;
+        var stageTop = 238;
+        var stageHeight = 682;
+        var gap = 12;
+        var usableH = stageHeight - gap * (bands.length - 1);
+        var curY = stageTop;
+
+        for (var b = 0; b < bands.length; b++) {
+          var sh = SHADES[bands[b].shade];
+          var bh = Math.max(58, Math.round((bands[b].height / totalH) * usableH));
+          ctx.fillStyle = sh.hex;
+          ctx.fillRect(88, curY, 904, bh);
+          ctx.strokeStyle = "rgba(255,255,255,0.22)";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(88, curY, 904, bh);
+
+          ctx.fillStyle = "rgba(9,9,10,0.8)";
+          ctx.fillRect(108, curY + Math.round((bh - 36) / 2), 510, 36);
+          ctx.fillStyle = "#F4F3EF";
+          ctx.font = "700 18px monospace";
+          ctx.fillText((bands[b].part + " • " + sh.name).toUpperCase(), 120, curY + Math.round(bh / 2) + 6);
+
+          ctx.fillStyle = "rgba(9,9,10,0.8)";
+          ctx.fillRect(820, curY + Math.round((bh - 36) / 2), 152, 36);
+          ctx.fillStyle = "#D4D4DA";
+          ctx.fillText(sh.hex, 840, curY + Math.round(bh / 2) + 6);
+
+          curY += bh + gap;
+        }
+
+        var footY = 974;
+        ctx.fillStyle = "#141418";
+        ctx.fillRect(88, footY, 904, 282);
+        ctx.strokeStyle = "#2A2A32";
+        ctx.strokeRect(88, footY, 904, 282);
+
+        ctx.fillStyle = "#F4F3EF";
+        ctx.font = "700 21px monospace";
+        ctx.fillText(("ACORDE: " + chordTitle).toUpperCase(), 118, footY + 46);
+
+        ctx.fillStyle = "#C9C9D1";
+        ctx.font = "400 23px -apple-system, Helvetica, Arial, sans-serif";
+        wrapCanvasText(ctx, psychology, 118, footY + 92, 844, 34, 4);
+
+        ctx.fillStyle = "#7D7D86";
+        ctx.font = "500 17px monospace";
+        ctx.fillText("REF: EVA HELLER — A PSICOLOGIA DAS CORES (GUSTAVO GILI)", 118, footY + 256);
+
+        var link = document.createElement("a");
+        link.download = title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-heller.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("PNG 1080×1350 EXPORTADO");
+      }
+
+      /* =====================================================================
+         12. EVENTOS E INICIALIZAÇÃO
+      ===================================================================== */
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        for (var i = 0; i < tabBtns.length; i++) {
+          tabBtns[i].classList.toggle("active", tabBtns[i].getAttribute("data-tab") === tabId);
+        }
+        document.getElementById("panel-outfits").classList.toggle("active", tabId === "outfits");
+        document.getElementById("panel-atlas").classList.toggle("active", tabId === "atlas");
+        document.getElementById("panel-chords").classList.toggle("active", tabId === "chords");
+        document.getElementById("panel-lab").classList.toggle("active", tabId === "lab");
+      }
+
+      for (var t = 0; t < tabBtns.length; t++) {
+        tabBtns[t].addEventListener("click", function () {
+          switchTab(this.getAttribute("data-tab"));
+        });
+      }
+
+      searchInput.addEventListener("input", function () {
+        state.search = this.value;
+        state.singleIndex = 0;
+        renderOutfits();
+      });
+
+      btnViewGrid.addEventListener("click", function () {
+        state.viewMode = "grid";
+        btnViewGrid.classList.add("active");
+        btnViewSingle.classList.remove("active");
+        renderOutfits();
+      });
+
+      btnViewSingle.addEventListener("click", function () {
+        state.viewMode = "single";
+        btnViewSingle.classList.add("active");
+        btnViewGrid.classList.remove("active");
+        renderOutfits();
+      });
+
+      btnPrev.addEventListener("click", function () {
+        var list = getFilteredOutfits();
+        if (!list.length) return;
+        state.singleIndex = (state.singleIndex - 1 + list.length) % list.length;
+        renderOutfits();
+      });
+
+      btnNext.addEventListener("click", function () {
+        var list = getFilteredOutfits();
+        if (!list.length) return;
+        state.singleIndex = (state.singleIndex + 1) % list.length;
+        renderOutfits();
+      });
+
+      document.getElementById("btn-lab-random").addEventListener("click", function () {
+        var neutrals = ["preto", "preto-lavado", "grafite", "cinza-mescla", "branco", "off-white", "bege-areia", "azul-marinho", "jeans-claro"];
+        var accents = ["verde-oliva", "verde-floresta", "verde-salvia", "verde-esmeralda", "bordo", "vermelho", "amarelo-ocre", "laranja-terra", "violeta", "lilas", "rosa-cha", "azul-royal", "azul-petroleo", "caramelo", "marrom-cafe"];
+        var metals = ["prata", "ouro", "branco", "off-white", "preto"];
+
+        var base = neutrals[Math.floor(Math.random() * neutrals.length)];
+        var hero = accents[Math.floor(Math.random() * accents.length)];
+        var accent = metals[Math.floor(Math.random() * metals.length)];
+
+        state.lab = {
+          head: base,
+          top: hero,
+          acc: accent,
+          bot: base,
+          shoe: Math.random() > 0.45 ? accent : base
+        };
+        renderLabSlots();
+        renderLabPreview();
+      });
+
+      document.getElementById("btn-lab-sandwich").addEventListener("click", function () {
+        state.lab.head = state.lab.shoe;
+        renderLabSlots();
+        renderLabPreview();
+        showToast("REGRA DO SANDUÍCHE APLICADA");
+      });
+
+      document.getElementById("btn-lab-save").addEventListener("click", function () {
+        var analysis = analyzeLabCombination(state.lab);
+        var cur = loadSaved();
+        cur.unshift({ chordName: analysis.chordName, cfg: Object.assign({}, state.lab) });
+        saveSaved(cur.slice(0, 24));
+        renderSaved();
+        showToast("CONJUNTO SALVO");
+      });
+
+      document.getElementById("btn-lab-png").addEventListener("click", function () {
+        var analysis = analyzeLabCombination(state.lab);
+        var bands = LAB_SLOTS.map(function (s) {
+          return { part: s.label.slice(4).split(" (")[0], shade: state.lab[s.key], height: s.height };
+        });
+        exportCardPNG("MEU CONJUNTO CROMÁTICO", "LABORATÓRIO EVA HELLER", analysis.chordName, analysis.reading, bands);
+      });
+
+      document.getElementById("btn-clear-saved").addEventListener("click", function () {
+        saveSaved([]);
+        renderSaved();
+        showToast("SALVOS LIMPOS");
+      });
+
+      btnCloseDrawer.addEventListener("click", closeDrawer);
+      drawerBackdrop.addEventListener("click", function (e) {
+        if (e.target === drawerBackdrop) closeDrawer();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && drawerBackdrop.classList.contains("is-open")) closeDrawer();
+        if (state.activeTab === "outfits" && state.viewMode === "single" && !drawerBackdrop.classList.contains("is-open")) {
+          if (e.key === "ArrowRight") btnNext.click();
+          if (e.key === "ArrowLeft") btnPrev.click();
+        }
+      });
+
+      renderCategoryFilters();
+      renderColorFilters();
+      renderOutfits();
+      renderAtlas();
+      renderChordsAndOpposites();
+      renderLabPresets();
+      renderLabSlots();
+      renderLabPreview();
+      renderSaved();
+    })();
+  </script>
+</body>
+</html>
