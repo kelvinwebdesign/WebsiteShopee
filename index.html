@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ACHADOSTRACKKRR — Fits</title>
 
-  <!-- Parâmetros básicos de segurança para publicação estática (GitHub Pages) -->
+  <!-- Parâmetros básicos de segurança compatíveis com <meta> (GitHub Pages) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
 
   <style>
     *, *::before, *::after {
@@ -173,11 +171,13 @@
       color: var(--muted);
     }
 
-    .fit-card.img-missing img {
+    .fit-card.img-missing img,
+    .detail-photo.img-missing img {
       display: none;
     }
 
-    .fit-card.img-missing .fit-fallback {
+    .fit-card.img-missing .fit-fallback,
+    .detail-photo.img-missing .fit-fallback {
       display: flex;
     }
 
@@ -428,21 +428,39 @@
         </a>
 
         <a class="fit-card" href="#fit-7" data-fit="fit-7">
-          <img src="./Fit7.png" data-base="Fit7" alt="Fit 07" loading="eager">
+          <img src="./Fit7.png" data-base="Fit7" alt="Fit 07" loading="lazy">
           <span class="fit-fallback">FIT 07</span>
           <span class="fit-tag">FIT 07</span>
         </a>
 
         <a class="fit-card" href="#fit-8" data-fit="fit-8">
-          <img src="./Fit8.png" data-base="Fit8" alt="Fit 08" loading="eager">
+          <img src="./Fit8.png" data-base="Fit8" alt="Fit 08" loading="lazy">
           <span class="fit-fallback">FIT 08</span>
           <span class="fit-tag">FIT 08</span>
         </a>
 
         <a class="fit-card" href="#fit-9" data-fit="fit-9">
-          <img src="./Fit9.png" data-base="Fit9" alt="Fit 09" loading="eager">
+          <img src="./Fit9.png" data-base="Fit9" alt="Fit 09" loading="lazy">
           <span class="fit-fallback">FIT 09</span>
           <span class="fit-tag">FIT 09</span>
+        </a>
+
+        <a class="fit-card" href="#fit-10" data-fit="fit-10">
+          <img src="./Fit10.png" data-base="Fit10" alt="Fit 10" loading="lazy">
+          <span class="fit-fallback">FIT 10</span>
+          <span class="fit-tag">FIT 10</span>
+        </a>
+
+        <a class="fit-card" href="#fit-11" data-fit="fit-11">
+          <img src="./Fit11.png" data-base="Fit11" alt="Fit 11" loading="lazy">
+          <span class="fit-fallback">FIT 11</span>
+          <span class="fit-tag">FIT 11</span>
+        </a>
+
+        <a class="fit-card" href="#fit-12" data-fit="fit-12">
+          <img src="./Fit12.png" data-base="Fit12" alt="Fit 12" loading="lazy">
+          <span class="fit-fallback">FIT 12</span>
+          <span class="fit-tag">FIT 12</span>
         </a>
       </div>
     </section>
@@ -454,8 +472,9 @@
       </div>
 
       <div class="detail-layout">
-        <div class="detail-photo">
-          <img id="detail-img" src="./Fit1.png" alt="Foto do Fit">
+        <div class="detail-photo" id="detail-photo">
+          <img id="detail-img" alt="Foto do Fit">
+          <span class="fit-fallback" id="detail-fallback">FIT 01</span>
         </div>
 
         <div>
@@ -473,6 +492,8 @@
   <script>
     (function () {
       "use strict";
+
+      var BASE_TITLE = "ACHADOSTRACKKRR — Fits";
 
       var FITS_DATA = {
         "fit-1": {
@@ -546,10 +567,10 @@
           baseName: "Fit7",
           items: [
             { name: "Boné", code: "CLC-ZWZ-NVD" },
-            { name: "Corrente", code: "BCQ-CLC-LSU" },
+            { name: "Corrente", code: "BGQ-CLC-LSU" },
             { name: "Camiseta", code: "BRM-ZBF-MVQ" },
             { name: "Bermuda", code: "APT-XVT-MJM" },
-            { name: "Chinelo", code: "CFN-YMG-ELM" }
+            { name: "Chinelo", code: "CFN-TMG-ELM" }
           ]
         },
         "fit-8": {
@@ -567,22 +588,61 @@
           baseName: "Fit9",
           items: [
             { name: "Boné", code: "CLC-ZWZ-NVD" },
-            { name: "Camiseta", code: "AWE-UPN-CTL" },
-            { name: "Calça", code: "CJT-GVE-NQT" },
+            { name: "Moletom", code: "AWE-UPN-CTL" },
+            { name: "Calça Baggy", code: "CJT-GVE-NQT" },
             { name: "Tênis", code: "ABA-BBD-WAD" }
+          ]
+        },
+        "fit-10": {
+          title: "FIT 10",
+          baseName: "Fit10",
+          items: [
+            { name: "Boné", code: "CEP-XSY-ZYN" },
+            { name: "Moletom", code: "AWE-UPN-CTL" },
+            { name: "Jorts", code: "ATM-CNM-JHE" },
+            { name: "Meia", code: "BCJ-QTH-WPB" },
+            { name: "Tênis", code: "AEJ-MBT-ZCR" }
+          ]
+        },
+        "fit-11": {
+          title: "FIT 11",
+          baseName: "Fit11",
+          items: [
+            { name: "Corrente", code: "BGQ-CLC-LSU" },
+            { name: "Moletom", code: "ASY-CSL-DSA" },
+            { name: "Relógio", code: "AFU-NPM-BLP" },
+            { name: "Bermuda", code: "APT-XVT-MJM" },
+            { name: "Meia", code: "BCJ-QTH-WPB" },
+            { name: "Tênis", code: "BZL-ZWZ-RSG" }
+          ]
+        },
+        "fit-12": {
+          title: "FIT 12",
+          baseName: "Fit12",
+          items: [
+            { name: "Boné", code: "CEP-XSY-ZYN" },
+            { name: "Camiseta", code: "CLS-SQM-UCT" },
+            { name: "Bermuda", code: "BGP-UAM-DVY" },
+            { name: "Meia", code: "BCJ-QTH-WPB" },
+            { name: "Chinelo", code: "CFN-TMG-ELM" }
           ]
         }
       };
 
       var gridView = document.getElementById("grid-view");
       var detailView = document.getElementById("detail-view");
+      var detailPhoto = document.getElementById("detail-photo");
       var detailImg = document.getElementById("detail-img");
+      var detailFallback = document.getElementById("detail-fallback");
       var detailTitle = document.getElementById("detail-title");
       var itemsList = document.getElementById("items-list");
       var btnBack = document.getElementById("btn-back");
       var brandHome = document.getElementById("brand-home");
 
-      function attachImageFallback(imgEl, baseName, onAllFailed) {
+      var resolvedSrcCache = Object.create(null);
+      var lastGridScrollY = 0;
+
+      function attachImageFallback(imgEl, baseName, onAllFailed, checkImmediately, cacheKey) {
         var candidates = [
           "./" + baseName + ".png",
           "./" + baseName.toLowerCase() + ".png",
@@ -592,6 +652,12 @@
           "./" + baseName.toLowerCase() + ".jpg"
         ];
         var attempt = 0;
+
+        imgEl.onload = function () {
+          if (cacheKey && imgEl.naturalWidth > 0) {
+            resolvedSrcCache[cacheKey] = imgEl.getAttribute("src");
+          }
+        };
 
         imgEl.onerror = function () {
           attempt += 1;
@@ -604,35 +670,47 @@
             }
           }
         };
+
+        if (checkImmediately && imgEl.complete) {
+          if (imgEl.naturalWidth === 0) {
+            imgEl.onerror();
+          } else if (cacheKey) {
+            resolvedSrcCache[cacheKey] = imgEl.getAttribute("src");
+          }
+        }
       }
 
       // Configura fallback nas miniaturas da grade
       var cards = document.querySelectorAll(".fit-card");
       for (var i = 0; i < cards.length; i++) {
         (function (card) {
+          var fitId = card.getAttribute("data-fit");
           var img = card.querySelector("img");
           var base = img ? img.getAttribute("data-base") : "";
           if (img && base) {
             attachImageFallback(img, base, function () {
               card.classList.add("img-missing");
-            });
+            }, true, fitId);
           }
 
           card.addEventListener("click", function (e) {
             e.preventDefault();
-            var fitId = card.getAttribute("data-fit");
-            openFit(fitId, true);
+            openFit(fitId, "push");
           });
         })(cards[i]);
       }
 
       function copyText(text, buttonEl) {
         function markCopied() {
+          if (buttonEl._copyTimer) {
+            clearTimeout(buttonEl._copyTimer);
+          }
           buttonEl.textContent = "COPIADO";
           buttonEl.classList.add("copied");
-          setTimeout(function () {
+          buttonEl._copyTimer = setTimeout(function () {
             buttonEl.textContent = "COPIAR";
             buttonEl.classList.remove("copied");
+            buttonEl._copyTimer = null;
           }, 1500);
         }
 
@@ -650,37 +728,68 @@
         ta.value = text;
         ta.setAttribute("readonly", "");
         ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "-9999px";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
+        ta.focus();
         ta.select();
+        ta.setSelectionRange(0, text.length);
         try {
-          document.execCommand("copy");
-          callback();
+          if (document.execCommand("copy")) {
+            callback();
+          }
         } catch (_) {}
         document.body.removeChild(ta);
       }
 
-      function safeUpdateHash(hashValue) {
+      function updateUrlHash(hashValue, mode) {
+        if (!mode) {
+          return;
+        }
+        var target = hashValue ? "#" + hashValue : window.location.pathname + window.location.search;
         try {
-          if (hashValue) {
-            history.replaceState(null, "", "#" + hashValue);
+          if (mode === "push") {
+            history.pushState({ fitId: hashValue || "" }, "", target);
           } else {
-            history.replaceState(null, "", window.location.pathname + window.location.search);
+            history.replaceState({ fitId: hashValue || "" }, "", target);
           }
         } catch (_) {}
       }
 
-      function openFit(fitId, updateHistory) {
+      function openFit(fitId, historyMode) {
         if (!Object.prototype.hasOwnProperty.call(FITS_DATA, fitId)) {
           closeFit(false);
           return;
         }
 
+        if (!detailView.classList.contains("is-open")) {
+          lastGridScrollY = window.scrollY || window.pageYOffset || 0;
+        }
+
         var fit = FITS_DATA[fitId];
         detailTitle.textContent = fit.title;
+        detailFallback.textContent = fit.title;
+        document.title = "ACHADOSTRACKKRR — " + fit.title;
+        detailPhoto.classList.remove("img-missing");
         detailImg.alt = fit.title;
-        attachImageFallback(detailImg, fit.baseName, null);
-        detailImg.src = "./" + fit.baseName + ".png";
+
+        var cachedSrc = resolvedSrcCache[fitId];
+        if (cachedSrc) {
+          detailImg.onerror = function () {
+            attachImageFallback(detailImg, fit.baseName, function () {
+              detailPhoto.classList.add("img-missing");
+            }, false, fitId);
+            detailImg.onerror();
+          };
+          detailImg.onload = null;
+          detailImg.src = cachedSrc;
+        } else {
+          attachImageFallback(detailImg, fit.baseName, function () {
+            detailPhoto.classList.add("img-missing");
+          }, false, fitId);
+          detailImg.src = "./" + fit.baseName + ".png";
+        }
 
         // Limpa lista com segurança sem innerHTML
         while (itemsList.firstChild) {
@@ -710,6 +819,7 @@
             btn.type = "button";
             btn.className = "btn-copy";
             btn.textContent = "COPIAR";
+            btn.setAttribute("aria-label", "Copiar código de " + item.name);
             btn.addEventListener("click", function () {
               copyText(item.code, btn);
             });
@@ -724,31 +834,37 @@
         detailView.classList.add("is-open");
         window.scrollTo(0, 0);
 
-        if (updateHistory) {
-          safeUpdateHash(fitId);
-        }
+        updateUrlHash(fitId, historyMode);
       }
 
-      function closeFit(updateHistory) {
+      function closeFit(historyMode) {
+        var wasOpen = detailView.classList.contains("is-open");
         detailView.classList.remove("is-open");
         gridView.style.display = "block";
-        window.scrollTo(0, 0);
+        document.title = BASE_TITLE;
 
-        if (updateHistory) {
-          safeUpdateHash("");
+        if (wasOpen) {
+          window.scrollTo(0, lastGridScrollY);
         }
+
+        updateUrlHash("", historyMode);
       }
 
       btnBack.addEventListener("click", function () {
-        closeFit(true);
+        if (history.state && history.state.fitId) {
+          history.back();
+        } else {
+          closeFit("replace");
+        }
       });
 
       brandHome.addEventListener("click", function (e) {
         e.preventDefault();
-        closeFit(true);
+        lastGridScrollY = 0;
+        closeFit("replace");
       });
 
-      function checkInitialHash() {
+      function syncFromHash() {
         var rawHash = (window.location.hash || "").replace(/^#/, "");
         if (Object.prototype.hasOwnProperty.call(FITS_DATA, rawHash)) {
           openFit(rawHash, false);
@@ -757,8 +873,9 @@
         }
       }
 
-      window.addEventListener("hashchange", checkInitialHash);
-      checkInitialHash();
+      window.addEventListener("popstate", syncFromHash);
+      window.addEventListener("hashchange", syncFromHash);
+      syncFromHash();
     })();
   </script>
 </body>
